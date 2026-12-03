@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小遊戲合集</title>
+<style>
+  :root{
+    --bg:#fdf3e7;
+    --dot:#f1dcc6;
+    --ink:#6b4a3a;
+    --sub:#a08572;
+    --card:#fffaf3;
+    --line:#ecd9c4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+    color:var(--ink);
+    background-color:var(--bg);
+    background-image:radial-gradient(var(--dot) 2px, transparent 2.5px);
+    background-size:22px 22px;
+    min-height:100vh;
+    padding:40px 18px 60px;
+  }
+  header{text-align:center;margin-bottom:36px}
+  header svg{width:64px;height:64px;margin-bottom:6px}
+  h1{
+    font-size:clamp(28px,6vw,40px);
+    letter-spacing:4px;
+    color:#d9735a;
+    text-shadow:3px 3px 0 #fff;
+  }
+  header p{margin-top:8px;color:var(--sub);font-size:15px}
+
+  .grid{
+    max-width:980px;margin:0 auto;
+    display:grid;gap:26px;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  }
+  .card{
+    display:flex;flex-direction:column;align-items:center;
+    text-decoration:none;color:inherit;
+    background:var(--card);
+    border:3px solid var(--line);
+    border-radius:28px;
+    padding:26px 22px 24px;
+    box-shadow:0 8px 0 var(--line);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover,.card:focus-visible{
+    transform:translateY(-6px);
+    box-shadow:0 14px 0 var(--line);
+    outline:none;
+  }
+  .card:active{transform:translateY(2px);box-shadow:0 4px 0 var(--line)}
+  .icon{
+    width:150px;height:150px;border-radius:36px;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;
+    box-shadow:inset 0 -6px 0 rgba(0,0,0,.05);
+  }
+  .icon svg{width:120px;height:120px}
+  .post .icon{background:#fbe7d6}
+  .store .icon{background:#d9efe9}
+  .fire .icon{background:#ffdcd2}
+  .card h2{font-size:22px;letter-spacing:2px;margin-bottom:8px}
+  .post h2{color:#d9735a}
+  .store h2{color:#3f9c8b}
+  .fire h2{color:#e0524a}
+  .card p{font-size:14px;line-height:1.7;color:var(--sub);text-align:center;min-height:48px}
+  .play{
+    margin-top:16px;
+    padding:9px 28px;border-radius:999px;
+    font-weight:bold;letter-spacing:2px;color:#fff;font-size:15px;
+  }
+  .post .play{background:#e8876c}
+  .store .play{background:#5bb5a3}
+  .fire .play{background:#ec6a5f}
+  footer{text-align:center;margin-top:44px;color:var(--sub);font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <svg viewBox="0 0 64 64" aria-hidden="true">
+    <rect x="8" y="16" width="48" height="36" rx="10" fill="#fff" stroke="#d9b89c" stroke-width="3"/>
+    <rect x="16" y="8" width="8" height="12" rx="3" fill="#e8876c"/>
+    <rect x="40" y="8" width="8" height="12" rx="3" fill="#5bb5a3"/>
+    <circle cx="24" cy="32" r="4" fill="#6b4a3a"/>
+    <rect x="36" y="30" width="12" height="4" rx="2" fill="#6b4a3a"/>
+    <rect x="40" y="26" width="4" height="12" rx="2" fill="#6b4a3a"/>
+    <circle cx="26" cy="44" r="2.5" fill="#f4a3a3"/>
+    <circle cx="38" cy="44" r="2.5" fill="#f4a3a3"/>
+  </svg>
+  <h1>小遊戲合集</h1>
+  <p>點一下卡片就能開始玩</p>
+</header>
+
+<main class="grid">
+
+  <!-- 郵局銷戳大作戰 -->
+  <a class="card post" href="https://onepointlin.github.io/game-post/" target="_blank" rel="noopener">
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- arms -->
+        <rect x="10" y="58" width="16" height="10" rx="5" fill="#fff" stroke="#d9b89c" stroke-width="3"/>
+        <rect x="94" y="58" width="16" height="10" rx="5" fill="#fff" stroke="#d9b89c" stroke-width="3"/>
+        <!-- envelope -->
+        <rect x="20" y="32" width="80" height="58" rx="8" fill="#fff" stroke="#d9b89c" stroke-width="3"/>
+        <path d="M22 36 L60 64 L98 36" fill="none" stroke="#d9b89c" stroke-width="3" stroke-linejoin="round"/>
+        <!-- stamp -->
+        <g transform="rotate(10 82 44)">
+          <rect x="72" y="32" width="20" height="24" rx="2" fill="#f7a9b4"/>
+          <path d="M82 50 C76 45 75 41 78 39 C80 38 82 40 82 41 C82 40 84 38 86 39 C89 41 88 45 82 50Z" fill="#e0526b"/>
+        </g>
+        <!-- face -->
+        <path d="M44 72 q4 -5 8 0" fill="none" stroke="#6b4a3a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M68 72 q4 -5 8 0" fill="none" stroke="#6b4a3a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M54 76 q6 6 12 0" fill="none" stroke="#6b4a3a" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="40" cy="80" rx="5" ry="3" fill="#f7b3b3"/>
+        <ellipse cx="80" cy="80" rx="5" ry="3" fill="#f7b3b3"/>
+      </svg>
+    </div>
+    <h2>郵局銷戳大作戰</h2>
+    <p>看清郵票面額，替每封信蓋上正確的郵戳</p>
+    <span class="play">開始玩</span>
+  </a>
+
+  <!-- 超商小店員 -->
+  <a class="card store" href="https://onepointlin.github.io/game-cstore/" target="_blank" rel="noopener">
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- hair back -->
+        <path d="M28 62 C24 30 44 18 60 18 C76 18 96 30 92 62 L92 86 L28 86Z" fill="#c98a55"/>
+        <!-- body -->
+        <path d="M24 112 C24 92 40 84 60 84 C80 84 96 92 96 112Z" fill="#7fc8b8"/>
+        <path d="M52 84 L60 94 L68 84Z" fill="#fff"/>
+        <!-- face -->
+        <ellipse cx="60" cy="58" rx="26" ry="28" fill="#fde2cf"/>
+        <!-- bangs -->
+        <path d="M34 54 C34 32 50 26 62 28 C76 30 88 38 86 54 C76 46 66 40 58 36 C52 44 42 50 34 54Z" fill="#c98a55"/>
+        <!-- eyes -->
+        <path d="M44 60 q5 -6 10 0" fill="none" stroke="#6b4a3a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M66 60 q5 -6 10 0" fill="none" stroke="#6b4a3a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M50 70 q10 10 20 0" fill="none" stroke="#6b4a3a" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="42" cy="68" rx="5" ry="3.5" fill="#f7b3b3"/>
+        <ellipse cx="78" cy="68" rx="5" ry="3.5" fill="#f7b3b3"/>
+        <!-- product on counter -->
+        <rect x="88" y="92" width="16" height="22" rx="3" fill="#e8605a"/>
+        <rect x="88" y="98" width="16" height="6" fill="#fff"/>
+        <rect x="90" y="108" width="1.5" height="4" fill="#6b4a3a"/>
+        <rect x="93" y="108" width="1" height="4" fill="#6b4a3a"/>
+        <rect x="95" y="108" width="2" height="4" fill="#6b4a3a"/>
+        <rect x="99" y="108" width="1" height="4" fill="#6b4a3a"/>
+        <rect x="101" y="108" width="1.5" height="4" fill="#6b4a3a"/>
+      </svg>
+    </div>
+    <h2>超商小店員</h2>
+    <p>結帳、補貨、應付各種客人，撐過 30 天領薪水</p>
+    <span class="play">開始玩</span>
+  </a>
+
+  <!-- 消防隊的一天 -->
+  <a class="card fire" href="https://onepointlin.github.io/game-firefighter/" target="_blank" rel="noopener">
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- bunk bed -->
+        <rect x="14" y="70" width="10" height="46" rx="4" fill="#f28a78"/>
+        <rect x="96" y="70" width="10" height="46" rx="4" fill="#f28a78"/>
+        <rect x="18" y="78" width="84" height="34" rx="4" fill="#fff"/>
+        <rect x="22" y="84" width="76" height="4" rx="2" fill="#f6c9c0"/>
+        <rect x="22" y="94" width="76" height="4" rx="2" fill="#f6c9c0"/>
+        <rect x="22" y="104" width="76" height="4" rx="2" fill="#f6c9c0"/>
+        <rect x="10" y="68" width="100" height="10" rx="5" fill="#f28a78"/>
+        <!-- body -->
+        <path d="M38 76 C38 62 46 56 60 56 C74 56 82 62 82 76Z" fill="#f2665c"/>
+        <rect x="46" y="66" width="28" height="5" rx="2" fill="#ffd166"/>
+        <rect x="48" y="74" width="9" height="12" rx="4" fill="#4b4566"/>
+        <rect x="63" y="74" width="9" height="12" rx="4" fill="#4b4566"/>
+        <!-- face -->
+        <circle cx="60" cy="40" r="18" fill="#fde2cf"/>
+        <circle cx="53" cy="41" r="2.6" fill="#4b4566"/>
+        <circle cx="67" cy="41" r="2.6" fill="#4b4566"/>
+        <path d="M55 48 q5 4 10 0" fill="none" stroke="#4b4566" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="47" cy="47" rx="3.5" ry="2.5" fill="#f7a9a0"/>
+        <ellipse cx="73" cy="47" rx="3.5" ry="2.5" fill="#f7a9a0"/>
+        <!-- helmet -->
+        <path d="M40 34 C40 18 50 12 60 12 C70 12 80 18 80 34Z" fill="#e8463f"/>
+        <rect x="34" y="31" width="52" height="7" rx="3.5" fill="#e8463f"/>
+        <rect x="55" y="16" width="10" height="11" rx="3" fill="#ffd166"/>
+      </svg>
+    </div>
+    <h2>消防隊的一天</h2>
+    <p>上班 08:00 到隔天 08:00，撐過 24 小時的勤務</p>
+    <span class="play">開始玩</span>
+  </a>
+
+</main>
+
+<footer>onepointlin 的小遊戲</footer>
+
+</body>
+</html>
