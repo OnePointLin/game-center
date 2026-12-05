@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>玫瑰金遊戲站</title>
+<meta name="apple-mobile-web-app-title" content="玫瑰金遊戲站">
+<meta name="application-name" content="玫瑰金遊戲站">
+<meta name="theme-color" content="#fdf3e7">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <style>
   :root{
     --bg:#fdf3e7;
@@ -100,21 +107,95 @@
   .pack .icon{background:#fbe4dc}
   .pack h2{color:#c9786a}
   .pack .play{background:#e0907f}
+  .tank .icon{background:linear-gradient(180deg,#d4f4f2,#b9cdf0)}
+  .tank h2{color:#d0789c}
+  .tank .play{background:#f08fb0}
   .tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
   .tag{font-size:12.5px;font-weight:bold;letter-spacing:1px;padding:3px 10px;border-radius:999px}
+  .town .icon{background:#def3e8}
+  .town h2{color:#4fa58a}
+  .town .play{background:#6cc0a2}
   .t-puzzle{background:#e3ecfb;color:#4f72b8}
   .t-react{background:#ffe8d6;color:#d26a3a}
   .t-job{background:#dff2ea;color:#3f9c7d}
+  .t-relax{background:#fde3ee;color:#d0678f}
   .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:980px;margin:0 auto 28px}
   .fbtn{font:inherit;font-size:14px;font-weight:bold;letter-spacing:1px;padding:7px 16px;border-radius:999px;cursor:pointer;
     border:2.5px solid var(--line);background:var(--card);color:var(--sub);box-shadow:0 3px 0 var(--line);transition:transform .1s}
   .fbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
   .fbtn.on{background:#d9735a;border-color:#d9735a;color:#fff;box-shadow:0 3px 0 #b85a43}
   .card.hide{display:none}
+  .card.off{display:none!important} /* 暫時藏起來的遊戲 */
   footer{text-align:center;margin-top:44px;color:var(--sub);font-size:13px}
+
+  /* ===== 設定按鈕 / 存檔備份 ===== */
+  .gear{
+    position:fixed;z-index:20;
+    top:calc(env(safe-area-inset-top) + 12px);
+    right:calc(env(safe-area-inset-right) + 12px);
+    width:48px;height:48px;border-radius:50%;padding:0;cursor:pointer;
+    border:3px solid var(--line);background:var(--card);box-shadow:0 4px 0 var(--line);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .gear:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+  .gear svg{width:28px;height:28px}
+  .modal{position:fixed;inset:0;z-index:30;background:rgba(107,74,58,.38);display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.on{display:flex}
+  .panel{
+    width:100%;max-width:380px;max-height:calc(100% - 10px);overflow-y:auto;overscroll-behavior:contain;
+    background:var(--card);border:3px solid var(--line);border-radius:26px;box-shadow:0 8px 0 var(--line);
+    padding:22px 18px 18px;
+  }
+  .panel h3{font-size:20px;letter-spacing:2px;color:#d9735a;text-align:center;margin-bottom:6px}
+  .panel .desc{font-size:13.5px;color:var(--sub);line-height:1.6;text-align:center;margin-bottom:14px}
+  .sec{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+  .sec h4{font-size:15px;letter-spacing:1px;margin-bottom:8px}
+  .sec textarea{
+    width:100%;height:84px;resize:none;display:block;
+    font-size:16px;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.35;
+    color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 10px;
+    word-break:break-all;outline:none;
+  }
+  .sec textarea:focus{border-color:#e8876c}
+  .sec .note{font-size:12.5px;color:var(--sub);margin-top:6px;line-height:1.5}
+  .btnrow{display:flex;gap:8px;margin-top:10px}
+  .mbtn{
+    flex:1;font:inherit;font-size:15px;font-weight:bold;letter-spacing:1px;padding:10px 0;cursor:pointer;
+    border-radius:999px;border:none;color:#fff;background:#e8876c;box-shadow:0 3px 0 #c7684f;
+  }
+  .mbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #c7684f}
+  .mbtn.ghost{background:var(--card);color:var(--sub);border:2.5px solid var(--line);box-shadow:0 3px 0 var(--line)}
+  .mbtn.warn{background:#5bb5a3;box-shadow:0 3px 0 #3f9180}
+  .mbtn.warn.armed{background:#e0524a;box-shadow:0 3px 0 #b33d36}
+  .mbtn:disabled{opacity:.45;pointer-events:none}
+  .pstat{font-size:12px;color:var(--sub);text-align:center;margin-top:12px}
+  .toast{
+    position:fixed;left:50%;z-index:40;bottom:calc(env(safe-area-inset-bottom) + 28px);
+    transform:translateX(-50%) translateY(16px);opacity:0;pointer-events:none;white-space:nowrap;
+    background:#6b4a3a;color:#fff;font-size:14px;font-weight:bold;letter-spacing:1px;
+    padding:10px 18px;border-radius:999px;transition:opacity .25s,transform .25s;
+  }
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
+
+<button class="gear" id="gearBtn" aria-label="設定">
+  <svg viewBox="0 0 40 40" aria-hidden="true">
+    <g fill="#e8876c">
+      <rect x="16.5" y="2" width="7" height="10" rx="2"/>
+      <rect x="16.5" y="2" width="7" height="10" rx="2" transform="rotate(45 20 20)"/>
+      <rect x="16.5" y="2" width="7" height="10" rx="2" transform="rotate(90 20 20)"/>
+      <rect x="16.5" y="2" width="7" height="10" rx="2" transform="rotate(135 20 20)"/>
+      <rect x="16.5" y="2" width="7" height="10" rx="2" transform="rotate(180 20 20)"/>
+      <rect x="16.5" y="2" width="7" height="10" rx="2" transform="rotate(225 20 20)"/>
+      <rect x="16.5" y="2" width="7" height="10" rx="2" transform="rotate(270 20 20)"/>
+      <rect x="16.5" y="2" width="7" height="10" rx="2" transform="rotate(315 20 20)"/>
+      <circle cx="20" cy="20" r="12.5"/>
+    </g>
+    <circle cx="20" cy="20" r="5.5" fill="#fffaf3"/>
+  </svg>
+</button>
 
 <header>
   <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -134,6 +215,7 @@
   <button class="fbtn" data-f="puzzle">益智</button>
   <button class="fbtn" data-f="react">反應</button>
   <button class="fbtn" data-f="job">職業體驗</button>
+  <button class="fbtn" data-f="relax">療癒</button>
 </nav>
 
 <main class="grid">
@@ -541,9 +623,103 @@
     <span class="play">開始玩</span>
   </a>
 
+  <!-- 玫瑰金水族箱 -->
+  <a data-tags="relax" class="card tank off" href="https://onepointlin.github.io/aquarium/" target="_blank" rel="noopener">
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- sand -->
+        <path d="M0 120 V100 Q30 94 60 99 T120 97 V120Z" fill="#fbe9d2"/>
+        <circle cx="26" cy="108" r="3" fill="#ffd0dc"/><circle cx="84" cy="110" r="3" fill="#d8cdf2"/><circle cx="100" cy="106" r="2.5" fill="#c6e8e2"/>
+        <!-- seaweed -->
+        <path d="M14 102 C8 88 20 80 13 66 M22 102 C26 90 18 82 24 70" fill="none" stroke="#8fd6b0" stroke-width="5" stroke-linecap="round"/>
+        <path d="M104 100 C110 86 98 78 106 62" fill="none" stroke="#7ccab9" stroke-width="5" stroke-linecap="round"/>
+        <!-- bubbles -->
+        <circle cx="92" cy="40" r="4" fill="none" stroke="#fff" stroke-width="2.2"/>
+        <circle cx="100" cy="26" r="2.8" fill="none" stroke="#fff" stroke-width="2"/>
+        <circle cx="94" cy="14" r="2" fill="none" stroke="#fff" stroke-width="1.8"/>
+        <!-- tail -->
+        <path d="M34 62 C22 40 8 42 10 56 Q18 62 10 70 C8 84 22 84 34 62Z" fill="#ffa275"/>
+        <!-- dorsal -->
+        <path d="M66 44 Q56 22 42 34 L46 50Z" fill="#ffa275"/>
+        <!-- body -->
+        <path d="M86 62 C86 40 50 38 32 58 L32 66 C50 86 86 84 86 62Z" fill="#ff9a5c"/>
+        <path d="M86 62 C86 74 66 82 48 74 C60 72 76 70 86 62Z" fill="#ffe0b8"/>
+        <!-- face -->
+        <circle cx="72" cy="58" r="6" fill="#fff"/>
+        <circle cx="73" cy="58" r="4" fill="#3b3350"/>
+        <circle cx="74.6" cy="56.4" r="1.5" fill="#fff"/>
+        <ellipse cx="69" cy="67" rx="4.5" ry="2.6" fill="#ff9fb0"/>
+        <path d="M80 66 q2.5 3 5 0" fill="none" stroke="#7a4a60" stroke-width="2" stroke-linecap="round"/>
+        <!-- crown -->
+        <path d="M58 44 L57 34 L62 39 L66 31 L70 39 L75 34 L74 44Z" fill="#ffd34d"/>
+        <circle cx="66" cy="40" r="1.8" fill="#ff8fb5"/>
+      </svg>
+    </div>
+    <h2>玫瑰金水族箱</h2>
+    <div class="tags"><span class="tag t-relax">療癒</span></div>
+    <span class="play">開始玩</span>
+  </a>
+  <!-- 玫瑰金小鎮 -->
+  <a data-tags="relax" class="card town" href="https://onepointlin.github.io/rose-town/" target="_blank" rel="noopener">
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- ground -->
+        <ellipse cx="60" cy="106" rx="56" ry="10" fill="#b5e0c4"/>
+        <!-- tree -->
+        <rect x="12" y="78" width="6" height="22" rx="3" fill="#c08b62"/>
+        <circle cx="15" cy="72" r="11" fill="#8fd0a6"/>
+        <!-- shop -->
+        <rect x="30" y="48" width="60" height="54" rx="6" fill="#fffaf2" stroke="#e3c9a8" stroke-width="2.5"/>
+        <rect x="52" y="80" width="16" height="22" rx="4" fill="#f2b38a"/>
+        <circle cx="64" cy="91" r="1.6" fill="#c98a55"/>
+        <!-- awning -->
+        <rect x="24" y="40" width="12" height="12" fill="#f28fa0"/><rect x="36" y="40" width="12" height="12" fill="#fff"/><rect x="48" y="40" width="12" height="12" fill="#f28fa0"/><rect x="60" y="40" width="12" height="12" fill="#fff"/><rect x="72" y="40" width="12" height="12" fill="#f28fa0"/><rect x="84" y="40" width="12" height="12" fill="#fff"/>
+        <circle cx="30" cy="52" r="6" fill="#f28fa0"/><circle cx="42" cy="52" r="6" fill="#fff"/><circle cx="54" cy="52" r="6" fill="#f28fa0"/><circle cx="66" cy="52" r="6" fill="#fff"/><circle cx="78" cy="52" r="6" fill="#f28fa0"/><circle cx="90" cy="52" r="6" fill="#fff"/>
+        <!-- sign -->
+        <rect x="40" y="24" width="40" height="16" rx="8" fill="#ffd34d"/>
+        <path d="M60 36 C56 33 54.5 31.6 54.5 30 C54.5 28.6 55.6 27.6 56.9 27.6 C57.9 27.6 58.9 28.2 60 29.2 C61.1 28.2 62.1 27.6 63.1 27.6 C64.4 27.6 65.5 28.6 65.5 30 C65.5 31.6 64 33 60 36Z" fill="#e8876c"/>
+        <!-- face -->
+        <circle cx="50" cy="65" r="3.2" fill="#4b4566"/>
+        <circle cx="70" cy="65" r="3.2" fill="#4b4566"/>
+        <path d="M54 71 q6 5 12 0" fill="none" stroke="#4b4566" stroke-width="2.8" stroke-linecap="round"/>
+        <ellipse cx="41" cy="71" rx="4.5" ry="3" fill="#f7a9a0"/>
+        <ellipse cx="79" cy="71" rx="4.5" ry="3" fill="#f7a9a0"/>
+        <!-- coin -->
+        <circle cx="103" cy="96" r="9" fill="#ffd25a" stroke="#e2a52c" stroke-width="2"/>
+        <circle cx="103" cy="96" r="5.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.3"/>
+      </svg>
+    </div>
+    <h2>玫瑰金小鎮</h2>
+    <div class="tags"><span class="tag t-relax">療癒</span></div>
+    <span class="play">開始玩</span>
+  </a>
+
 </main>
 
 <footer>onepointlin 的小遊戲</footer>
+
+<!-- 存檔備份 -->
+<div class="modal" id="setModal">
+  <div class="panel">
+    <h3>存檔備份</h3>
+    <p class="desc">所有遊戲的進度會一起備份。<br>換手機或清除瀏覽器資料前，<br>先把存檔碼複製起來保存。</p>
+    <div class="sec">
+      <h4>匯出存檔碼</h4>
+      <textarea id="expText" readonly></textarea>
+      <div class="note" id="expNote"></div>
+      <div class="btnrow"><button class="mbtn" id="copyBtn" disabled>複製存檔碼</button></div>
+    </div>
+    <div class="sec">
+      <h4>匯入存檔碼</h4>
+      <textarea id="impText" placeholder="把存檔碼貼在這裡" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+      <div class="note">匯入後，存檔碼裡有的遊戲進度會取代目前的進度。</div>
+      <div class="btnrow"><button class="mbtn warn" id="impBtn">匯入</button></div>
+    </div>
+    <div class="btnrow"><button class="mbtn ghost" id="setClose">關閉</button></div>
+    <div class="pstat" id="pstat"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
   /* 禁止縮放：雙指、連點 */
@@ -561,6 +737,100 @@
       c.classList.toggle('hide',f!=='all'&&!c.dataset.tags.split(' ').includes(f));
     });
   }));
+
+  /* ===== 存檔備份 ===== */
+  const $=id=>document.getElementById(id);
+  function toast(t){
+    const e=$('toast'); e.textContent=t; e.classList.add('on');
+    clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('on'),1800);
+  }
+
+  /* 申請持久儲存（整個 onepointlin.github.io 共用） */
+  let persistOK=null;
+  async function askPersist(){
+    try{
+      if(!navigator.storage||!navigator.storage.persist) return null;
+      if(await navigator.storage.persisted()) return true;
+      return await navigator.storage.persist();
+    }catch(e){ return null; }
+  }
+  askPersist().then(r=>{ persistOK=r; });
+
+  /* 存檔碼格式：RGS1 + 壓縮旗標(0/1) + base64 */
+  const SIG='RGS1';
+  function toB64(u){ let s=''; for(let i=0;i<u.length;i+=8192) s+=String.fromCharCode.apply(null,u.subarray(i,i+8192)); return btoa(s); }
+  function fromB64(b){ const s=atob(b), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
+  async function pipe(u,stream){ return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(stream)).arrayBuffer()); }
+  function collect(){
+    const d={};
+    for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); d[k]=localStorage.getItem(k); }
+    return d;
+  }
+  async function makeCode(){
+    const data=collect(), n=Object.keys(data).length;
+    let u=new TextEncoder().encode(JSON.stringify(data)), z='0';
+    if(window.CompressionStream){ try{ u=await pipe(u,new CompressionStream('gzip')); z='1'; }catch(e){} }
+    return {code:SIG+z+toB64(u), n};
+  }
+  async function readCode(code){
+    code=code.replace(/\s+/g,'');
+    if(code.slice(0,4)!==SIG) throw 'bad';
+    const z=code[4]; let u=fromB64(code.slice(5));
+    if(z==='1'){ if(!window.DecompressionStream) throw 'old'; u=await pipe(u,new DecompressionStream('gzip')); }
+    else if(z!=='0') throw 'bad';
+    const d=JSON.parse(new TextDecoder().decode(u));
+    if(!d||typeof d!=='object'||Array.isArray(d)) throw 'bad';
+    return d;
+  }
+
+  let armed=false;
+  function arm(on){
+    armed=on;
+    $('impBtn').textContent=on?'確定取代？再按一次':'匯入';
+    $('impBtn').classList.toggle('armed',on);
+  }
+
+  $('gearBtn').addEventListener('click',async()=>{
+    $('impText').value=''; arm(false);
+    $('expText').value=''; $('expNote').textContent='產生中'; $('copyBtn').disabled=true;
+    $('setModal').classList.add('on');
+    if(persistOK!==true) persistOK=await askPersist();
+    $('pstat').textContent=persistOK===true?'這個瀏覽器已開啟持久儲存':'這個瀏覽器尚未開啟持久儲存，建議定期備份存檔碼';
+    try{
+      const r=await makeCode();
+      if(!r.n){ $('expNote').textContent='目前還沒有任何遊戲進度'; }
+      else{ $('expText').value=r.code; $('expNote').textContent=`共 ${r.n} 筆資料`; $('copyBtn').disabled=false; }
+    }catch(e){ $('expNote').textContent='產生失敗，請再試一次'; }
+  });
+
+  $('copyBtn').addEventListener('click',async()=>{
+    const ta=$('expText'), t=ta.value; let ok=false;
+    try{ await navigator.clipboard.writeText(t); ok=true; }catch(e){}
+    if(!ok){
+      try{ ta.focus(); ta.select(); ta.setSelectionRange(0,t.length); ok=document.execCommand('copy'); }catch(e){}
+      ta.blur(); try{ window.getSelection().removeAllRanges(); }catch(e){}
+    }
+    toast(ok?'已複製存檔碼':'請長按存檔碼手動複製');
+  });
+
+  $('impText').addEventListener('input',()=>arm(false));
+  $('impBtn').addEventListener('click',async()=>{
+    const v=$('impText').value.trim();
+    if(!v){ toast('請先貼上存檔碼'); return; }
+    let d;
+    try{ d=await readCode(v); }
+    catch(e){ arm(false); toast(e==='old'?'這個瀏覽器版本太舊，無法讀取':'存檔碼不正確'); return; }
+    if(!armed){ arm(true); return; }
+    let n=0;
+    try{ for(const k in d){ if(typeof d[k]==='string'){ localStorage.setItem(k,d[k]); n++; } } }
+    catch(e){ arm(false); toast(`空間不足，只匯入了 ${n} 筆`); return; }
+    arm(false); $('impText').value='';
+    toast(`匯入完成，共 ${n} 筆資料`);
+  });
+
+  function closeSet(){ $('setModal').classList.remove('on'); arm(false); }
+  $('setClose').addEventListener('click',closeSet);
+  $('setModal').addEventListener('click',e=>{ if(e.target===$('setModal')) closeSet(); });
 </script>
 </body>
 </html>
