@@ -45,43 +45,59 @@
   }
 
   .grid{
-    max-width:980px;margin:0 auto;
-    display:flex;flex-wrap:wrap;justify-content:center;gap:26px;
+    max-width:1000px;margin:0 auto;
+    display:flex;flex-wrap:wrap;justify-content:center;gap:20px;
   }
   .card{
-    flex:0 1 290px;
-    display:flex;flex-direction:column;align-items:center;
-    text-decoration:none;color:inherit;
+    position:relative;
+    flex:1 1 380px;max-width:480px;
+    display:flex;flex-direction:row;align-items:center;gap:16px;
+    color:inherit;
     background:var(--card);
     border:3px solid var(--line);
     border-radius:28px;
-    padding:26px 22px 24px;
+    padding:16px 16px 18px;
     box-shadow:0 8px 0 var(--line);
     transition:transform .18s ease, box-shadow .18s ease;
   }
-  .card:hover,.card:focus-visible{
-    transform:translateY(-6px);
-    box-shadow:0 14px 0 var(--line);
-    outline:none;
+  .card:hover,.card:focus-within{
+    transform:translateY(-4px);
+    box-shadow:0 12px 0 var(--line);
   }
   .card:active{transform:translateY(2px);box-shadow:0 4px 0 var(--line)}
   .icon{
-    width:150px;height:150px;border-radius:36px;
+    flex:0 0 112px;width:112px;height:112px;border-radius:30px;
     display:flex;align-items:center;justify-content:center;
-    margin-bottom:18px;
     box-shadow:inset 0 -6px 0 rgba(0,0,0,.05);
   }
-  .icon svg{width:120px;height:120px}
+  .icon svg{width:92px;height:92px}
+  .info{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+  .hit{color:inherit;text-decoration:none;outline:none}
+  .hit::after{content:"";position:absolute;inset:0;border-radius:25px}
+  .hit:focus-visible::after{box-shadow:0 0 0 3px #e8876c}
+  .plays{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:13px;font-weight:bold;color:var(--sub)}
+  .plays svg{width:15px;height:15px}
+  .fav{
+    position:absolute;z-index:2;top:8px;right:8px;width:44px;height:44px;padding:0;cursor:pointer;
+    border:none;background:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  }
+  .fav svg{width:26px;height:26px;fill:none;stroke:#d8c3b1;stroke-width:2.2;stroke-linejoin:round;transition:transform .15s}
+  .fav[aria-pressed="true"] svg{fill:#f47a8a;stroke:#f47a8a}
+  .fav.pop svg{animation:favpop .35s ease}
+  @keyframes favpop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+  .fempty{display:none;max-width:480px;margin:10px auto 0;text-align:center;color:var(--sub);font-size:15px;line-height:1.7;
+    background:var(--card);border:3px dashed var(--line);border-radius:24px;padding:22px 18px}
+  .fempty.on{display:block}
   .post .icon{background:#fbe7d6}
   .store .icon{background:#d9efe9}
   .fire .icon{background:#ffdcd2}
-  .card h2{font-size:22px;letter-spacing:2px}
+  .card h2{font-size:20px;letter-spacing:1.5px;line-height:1.35;padding-right:34px}
   .post h2{color:#d9735a}
   .store h2{color:#3f9c8b}
   .fire h2{color:#e0524a}
   .play{
-    margin-top:16px;
-    padding:9px 28px;border-radius:999px;
+    margin-top:10px;
+    padding:7px 22px;border-radius:999px;
     font-weight:bold;letter-spacing:2px;color:#fff;font-size:15px;
   }
   .post .play{background:#e8876c}
@@ -111,7 +127,7 @@
   .pack .icon{background:#fbe4dc}
   .pack h2{color:#c9786a}
   .pack .play{background:#e0907f}
-  .tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
   .tag{font-size:12.5px;font-weight:bold;letter-spacing:1px;padding:3px 10px;border-radius:999px}
   .town .icon{background:#def3e8}
   .town h2{color:#4fa58a}
@@ -138,6 +154,9 @@
   .bento h2{color:#c9783a}
   .bento .play{background:#e8955a}
   .lastimp{font-size:12.5px;color:var(--sub);text-align:center;margin-top:8px;line-height:1.5}
+  .yarn .icon{background:#fde7ee}
+  .yarn h2{color:#d36f8d}
+  .yarn .play{background:#f08fac}
   .t-puzzle{background:#e3ecfb;color:#4f72b8}
   .t-react{background:#ffe8d6;color:#d26a3a}
   .t-job{background:#dff2ea;color:#3f9c7d}
@@ -252,12 +271,13 @@
   <button class="fbtn" data-f="react">反應</button>
   <button class="fbtn" data-f="job">職業體驗</button>
   <button class="fbtn" data-f="relax">療癒</button>
+  <button class="fbtn" data-f="fav">我的最愛</button>
 </nav>
 
 <main class="grid">
 
   <!-- 郵局銷戳大作戰 -->
-  <a data-tags="job" class="card post" href="https://onepointlin.github.io/game-post/" target="_blank" rel="noopener">
+  <div data-tags="job" data-key="/game-post" class="card post">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- arms -->
@@ -279,13 +299,17 @@
         <ellipse cx="77" cy="79" rx="4.5" ry="3" fill="#f7a9a0"/>
       </svg>
     </div>
-    <h2>郵局銷戳大作戰</h2>
-    <div class="tags"><span class="tag t-job">職業體驗</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/game-post/" target="_blank" rel="noopener">郵局銷戳大作戰</a></h2>
+      <div class="tags"><span class="tag t-job">職業體驗</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把郵局銷戳大作戰加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
 
   <!-- 超商小店員 -->
-  <a data-tags="job" class="card store" href="https://onepointlin.github.io/game-cstore/" target="_blank" rel="noopener">
+  <div data-tags="job" data-key="/game-cstore" class="card store">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- hair back -->
@@ -313,13 +337,17 @@
         <rect x="101" y="108" width="1.5" height="4" fill="#6b4a3a"/>
       </svg>
     </div>
-    <h2>超商小店員</h2>
-    <div class="tags"><span class="tag t-job">職業體驗</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/game-cstore/" target="_blank" rel="noopener">超商小店員</a></h2>
+      <div class="tags"><span class="tag t-job">職業體驗</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把超商小店員加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
 
   <!-- 消防隊的一天 -->
-  <a data-tags="job" class="card fire" href="https://onepointlin.github.io/game-firefighter/" target="_blank" rel="noopener">
+  <div data-tags="job" data-key="/game-firefighter" class="card fire">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- bunk bed -->
@@ -348,13 +376,17 @@
         <rect x="55" y="16" width="10" height="11" rx="3" fill="#ffd166"/>
       </svg>
     </div>
-    <h2>消防隊的一天</h2>
-    <div class="tags"><span class="tag t-job">職業體驗</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/game-firefighter/" target="_blank" rel="noopener">消防隊的一天</a></h2>
+      <div class="tags"><span class="tag t-job">職業體驗</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把消防隊的一天加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
 
   <!-- 中原玫瑰金蔥油餅 -->
-  <a data-tags="job" class="card cake" href="https://onepointlin.github.io/game-scallion-pancake/" target="_blank" rel="noopener">
+  <div data-tags="job" data-key="/game-scallion-pancake" class="card cake">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- pan handle -->
@@ -383,12 +415,16 @@
         <path d="M100 30 q-5 -6 0 -12 q5 -6 0 -12 M110 36 q-4 -5 0 -10 q4 -5 0 -10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
       </svg>
     </div>
-    <h2>中原玫瑰金蔥油餅</h2>
-    <div class="tags"><span class="tag t-job">職業體驗</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/game-scallion-pancake/" target="_blank" rel="noopener">中原玫瑰金蔥油餅</a></h2>
+      <div class="tags"><span class="tag t-job">職業體驗</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把中原玫瑰金蔥油餅加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
   <!-- 天竺鼠王國 -->
-  <a data-tags="react" class="card cuy" href="https://onepointlin.github.io/cuy-kingdom/" target="_blank" rel="noopener">
+  <div data-tags="react" data-key="/cuy-kingdom" class="card cuy">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <defs><clipPath id="cuyBody"><ellipse cx="60" cy="72" rx="40" ry="32"/></clipPath></defs>
@@ -423,12 +459,16 @@
         <path d="M106 91 C104 86 107 84 109 88 C111 85 115 86 112 90 C115 91 113 94 109 93Z" fill="#6fae3a"/>
       </svg>
     </div>
-    <h2>天竺鼠王國</h2>
-    <div class="tags"><span class="tag t-react">反應</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/cuy-kingdom/" target="_blank" rel="noopener">天竺鼠王國</a></h2>
+      <div class="tags"><span class="tag t-react">反應</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把天竺鼠王國加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
   <!-- 三隻小豬 -->
-  <a data-tags="puzzle" class="card pigs" href="https://onepointlin.github.io/3pigs/" target="_blank" rel="noopener">
+  <div data-tags="puzzle" data-key="/3pigs" class="card pigs">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- grass -->
@@ -459,13 +499,17 @@
         </g>
       </svg>
     </div>
-    <h2>三隻小豬</h2>
-    <div class="tags"><span class="tag t-puzzle">益智</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/3pigs/" target="_blank" rel="noopener">三隻小豬</a></h2>
+      <div class="tags"><span class="tag t-puzzle">益智</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把三隻小豬加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
 
   <!-- 起司偵探 -->
-  <a data-tags="puzzle" class="card cheese" href="https://onepointlin.github.io/cheese-detective/" target="_blank" rel="noopener">
+  <div data-tags="puzzle" data-key="/cheese-detective" class="card cheese">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- ears -->
@@ -500,12 +544,16 @@
         </g>
       </svg>
     </div>
-    <h2>起司偵探</h2>
-    <div class="tags"><span class="tag t-puzzle">益智</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/cheese-detective/" target="_blank" rel="noopener">起司偵探</a></h2>
+      <div class="tags"><span class="tag t-puzzle">益智</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把起司偵探加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
   <!-- 玫瑰金纜車站 -->
-  <a data-tags="react" class="card ski" href="https://onepointlin.github.io/ski-lift/" target="_blank" rel="noopener">
+  <div data-tags="react" data-key="/ski-lift" class="card ski">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- snowy mountains -->
@@ -544,13 +592,17 @@
         <ellipse cx="77" cy="72" rx="4" ry="2.7" fill="#f7a9a0"/>
       </svg>
     </div>
-    <h2>玫瑰金纜車站</h2>
-    <div class="tags"><span class="tag t-react">反應</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/ski-lift/" target="_blank" rel="noopener">玫瑰金纜車站</a></h2>
+      <div class="tags"><span class="tag t-react">反應</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把玫瑰金纜車站加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
 
   <!-- 動物運動會-賽跑篇 -->
-  <a data-tags="react" class="card race" href="https://onepointlin.github.io/sports-race/" target="_blank" rel="noopener">
+  <div data-tags="react" data-key="/sports-race" class="card race">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- track -->
@@ -579,12 +631,16 @@
         <ellipse cx="65" cy="61" rx="4.5" ry="3" fill="#f7a9a0"/>
       </svg>
     </div>
-    <h2>動物運動會-賽跑篇</h2>
-    <div class="tags"><span class="tag t-react">反應</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/sports-race/" target="_blank" rel="noopener">動物運動會-賽跑篇</a></h2>
+      <div class="tags"><span class="tag t-react">反應</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把動物運動會-賽跑篇加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
   <!-- 長頸鹿織圍巾 -->
-  <a data-tags="react" class="card giraffe" href="https://onepointlin.github.io/giraffe-scarf/" target="_blank" rel="noopener">
+  <div data-tags="react" data-key="/giraffe-scarf" class="card giraffe">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- falling leaves -->
@@ -622,12 +678,16 @@
         <path d="M68 108 v5 M72 108 v5 M76 108 v5" stroke="#e8604c" stroke-width="2.2" stroke-linecap="round"/>
       </svg>
     </div>
-    <h2>長頸鹿織圍巾</h2>
-    <div class="tags"><span class="tag t-react">反應</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/giraffe-scarf/" target="_blank" rel="noopener">長頸鹿織圍巾</a></h2>
+      <div class="tags"><span class="tag t-react">反應</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把長頸鹿織圍巾加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
   <!-- 玫瑰金網路商城 -->
-  <a data-tags="puzzle" class="card pack" href="https://onepointlin.github.io/packing-game/" target="_blank" rel="noopener">
+  <div data-tags="puzzle" data-key="/packing-game" class="card pack">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- flaps -->
@@ -654,13 +714,17 @@
         <ellipse cx="81" cy="88" rx="4.5" ry="3" fill="#f7a9a0"/>
       </svg>
     </div>
-    <h2>玫瑰金網路商城</h2>
-    <div class="tags"><span class="tag t-puzzle">益智</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/packing-game/" target="_blank" rel="noopener">玫瑰金網路商城</a></h2>
+      <div class="tags"><span class="tag t-puzzle">益智</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把玫瑰金網路商城加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
 
   <!-- 玫瑰金小鎮 -->
-  <a data-tags="relax" class="card town" href="https://onepointlin.github.io/rose-town/" target="_blank" rel="noopener">
+  <div data-tags="relax" data-key="/rose-town" class="card town">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- ground -->
@@ -689,12 +753,16 @@
         <circle cx="103" cy="96" r="5.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.3"/>
       </svg>
     </div>
-    <h2>玫瑰金小鎮</h2>
-    <div class="tags"><span class="tag t-relax">療癒</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/rose-town/" target="_blank" rel="noopener">玫瑰金小鎮</a></h2>
+      <div class="tags"><span class="tag t-relax">療癒</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把玫瑰金小鎮加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
   <!-- 玫瑰金公寓 -->
-  <a data-tags="puzzle" class="card apt" href="https://onepointlin.github.io/apartment-game/" target="_blank" rel="noopener">
+  <div data-tags="puzzle" data-key="/apartment-game" class="card apt">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- ground -->
@@ -725,12 +793,16 @@
         <circle cx="85" cy="99" r="4" fill="#8fd0a6"/>
       </svg>
     </div>
-    <h2>玫瑰金公寓</h2>
-    <div class="tags"><span class="tag t-puzzle">益智</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/apartment-game/" target="_blank" rel="noopener">玫瑰金公寓</a></h2>
+      <div class="tags"><span class="tag t-puzzle">益智</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把玫瑰金公寓加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
   <!-- 玫瑰金螺絲工坊 -->
-  <a data-tags="puzzle" class="card screw" href="https://onepointlin.github.io/screw-game/" target="_blank" rel="noopener">
+  <div data-tags="puzzle" data-key="/screw-game" class="card screw">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- board -->
@@ -757,12 +829,16 @@
         </g>
       </svg>
     </div>
-    <h2>玫瑰金螺絲工坊</h2>
-    <div class="tags"><span class="tag t-puzzle">益智</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/screw-game/" target="_blank" rel="noopener">玫瑰金螺絲工坊</a></h2>
+      <div class="tags"><span class="tag t-puzzle">益智</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把玫瑰金螺絲工坊加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
   <!-- 化學實驗室 -->
-  <a data-tags="puzzle" class="card chem" href="https://onepointlin.github.io/chem-lab/" target="_blank" rel="noopener">
+  <div data-tags="puzzle" data-key="/chem-lab" class="card chem">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- tubes -->
@@ -785,13 +861,17 @@
         <ellipse cx="77" cy="69" rx="4.5" ry="3" fill="#f7a9a0"/>
       </svg>
     </div>
-    <h2>化學實驗室</h2>
-    <div class="tags"><span class="tag t-puzzle">益智</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/chem-lab/" target="_blank" rel="noopener">化學實驗室</a></h2>
+      <div class="tags"><span class="tag t-puzzle">益智</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把化學實驗室加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
 
   <!-- 玫瑰金農場 -->
-  <a data-tags="relax" class="card farm" href="https://onepointlin.github.io/farm/" target="_blank" rel="noopener">
+  <div data-tags="relax" data-key="/farm" class="card farm">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- sun -->
@@ -818,12 +898,16 @@
         <path d="M9 86 H21 M9 91 H21" stroke="#d3a427" stroke-width="2"/>
       </svg>
     </div>
-    <h2>玫瑰金農場</h2>
-    <div class="tags"><span class="tag t-relax">療癒</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/farm/" target="_blank" rel="noopener">玫瑰金農場</a></h2>
+      <div class="tags"><span class="tag t-relax">療癒</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把玫瑰金農場加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
   <!-- 章魚燒 -->
-  <a data-tags="react" class="card tako" href="https://onepointlin.github.io/takoyaki/" target="_blank" rel="noopener">
+  <div data-tags="react" data-key="/takoyaki" class="card tako">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- steam -->
@@ -848,12 +932,16 @@
         <path d="M96 52 L112 34" stroke="#e6c39a" stroke-width="3" stroke-linecap="round"/>
       </svg>
     </div>
-    <h2>章魚燒</h2>
-    <div class="tags"><span class="tag t-react">反應</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/takoyaki/" target="_blank" rel="noopener">章魚燒</a></h2>
+      <div class="tags"><span class="tag t-react">反應</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把章魚燒加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
   <!-- 療癒水族箱 -->
-  <a data-tags="relax" class="card aqua" href="https://onepointlin.github.io/healing-aquarium/" target="_blank" rel="noopener">
+  <div data-tags="relax" data-key="/healing-aquarium" class="card aqua">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- sand -->
@@ -880,13 +968,17 @@
         <ellipse cx="68" cy="62" rx="4.5" ry="3" fill="#ffc2cf"/>
       </svg>
     </div>
-    <h2>療癒水族箱</h2>
-    <div class="tags"><span class="tag t-relax">療癒</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/healing-aquarium/" target="_blank" rel="noopener">療癒水族箱</a></h2>
+      <div class="tags"><span class="tag t-relax">療癒</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把療癒水族箱加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
 
   <!-- 便當排排放 -->
-  <a data-tags="puzzle" class="card bento" href="https://onepointlin.github.io/bento-game/" target="_blank" rel="noopener">
+  <div data-tags="puzzle" data-key="/bento-game" class="card bento">
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- box -->
@@ -912,12 +1004,46 @@
         <path d="M93 78 l3 2 l3 -2" stroke="#6fae3a" stroke-width="2" fill="none" stroke-linecap="round"/>
       </svg>
     </div>
-    <h2>便當排排放</h2>
-    <div class="tags"><span class="tag t-puzzle">益智</span></div>
-    <span class="play">開始玩</span>
-  </a>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/bento-game/" target="_blank" rel="noopener">便當排排放</a></h2>
+      <div class="tags"><span class="tag t-puzzle">益智</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把便當排排放加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
+  <!-- 毛線糾纏解解看 -->
+  <div data-tags="puzzle" data-key="/yarn-untangle" class="card yarn">
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- loose strand -->
+        <path d="M84 84 C100 92 96 108 80 106 C64 104 70 90 56 96 C44 101 40 112 28 108" fill="none" stroke="#5fb0dc" stroke-width="4" stroke-linecap="round"/>
+        <path d="M30 34 C18 22 30 10 42 18 C50 24 44 32 52 32" fill="none" stroke="#86c96e" stroke-width="4" stroke-linecap="round"/>
+        <!-- knot -->
+        <circle cx="62" cy="102" r="5" fill="none" stroke="#f5cb4c" stroke-width="3.5"/>
+        <!-- ball -->
+        <circle cx="60" cy="58" r="34" fill="#f59bb3"/>
+        <path d="M30 46 C46 40 74 40 92 52 M28 62 C46 54 76 56 94 68 M36 82 C52 72 74 74 88 84" fill="none" stroke="#d36f8d" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        <path d="M44 28 C38 46 40 70 50 90 M70 26 C80 44 82 70 74 92" fill="none" stroke="#fbc4d3" stroke-width="3" stroke-linecap="round"/>
+        <!-- face -->
+        <circle cx="51" cy="58" r="3.4" fill="#4b4566"/>
+        <circle cx="69" cy="58" r="3.4" fill="#4b4566"/>
+        <path d="M54 65 q6 5 12 0" fill="none" stroke="#4b4566" stroke-width="2.8" stroke-linecap="round"/>
+        <ellipse cx="42" cy="65" rx="4.5" ry="3" fill="#ffd0db"/>
+        <ellipse cx="78" cy="65" rx="4.5" ry="3" fill="#ffd0db"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/yarn-untangle/" target="_blank" rel="noopener">毛線糾纏解解看</a></h2>
+      <div class="tags"><span class="tag t-puzzle">益智</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把毛線糾纏解解看加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
 
 </main>
+<p class="fempty" id="favEmpty">還沒有收藏的遊戲<br>點遊戲卡片右上角的愛心，就會出現在這裡</p>
 
 <footer>onepointlin 的小遊戲</footer>
 
@@ -964,15 +1090,69 @@
   let lastTap=0;
   document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTap<=350)e.preventDefault();lastTap=n;},{passive:false});
   document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault();},{passive:false});
-  /* 篩選 */
+  /* 篩選 + 我的最愛 */
+  const FAV_KEY='portal-favorites';
+  let favs=[];
+  try{ favs=JSON.parse(localStorage.getItem(FAV_KEY))||[]; if(!Array.isArray(favs)) favs=[]; }catch(e){ favs=[]; }
+  let curF='all';
+  function applyFilter(){
+    let shown=0;
+    document.querySelectorAll('.card').forEach(c=>{
+      const ok=curF==='all'||(curF==='fav'?favs.includes(c.dataset.key):c.dataset.tags.split(' ').includes(curF));
+      c.classList.toggle('hide',!ok); if(ok) shown++;
+    });
+    document.getElementById('favEmpty').classList.toggle('on',curF==='fav'&&!shown);
+  }
+  function paintFavs(){
+    document.querySelectorAll('.card').forEach(c=>{
+      const on=favs.includes(c.dataset.key), b=c.querySelector('.fav'), name=c.querySelector('h2').textContent;
+      b.setAttribute('aria-pressed',on?'true':'false');
+      b.setAttribute('aria-label',(on?'把'+name+'從我的最愛移除':'把'+name+'加到我的最愛'));
+    });
+  }
+  document.querySelectorAll('.card .fav').forEach(b=>b.addEventListener('click',e=>{
+    e.preventDefault(); e.stopPropagation();
+    const k=b.closest('.card').dataset.key, i=favs.indexOf(k);
+    if(i<0) favs.push(k); else favs.splice(i,1);
+    try{ localStorage.setItem(FAV_KEY,JSON.stringify(favs)); }catch(err){}
+    paintFavs(); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    applyFilter();
+  }));
   const fbtns=document.querySelectorAll('.fbtn');
   fbtns.forEach(b=>b.addEventListener('click',()=>{
-    const f=b.dataset.f;
+    curF=b.dataset.f;
     fbtns.forEach(x=>x.classList.toggle('on',x===b));
-    document.querySelectorAll('.card').forEach(c=>{
-      c.classList.toggle('hide',f!=='all'&&!c.dataset.tags.split(' ').includes(f));
-    });
+    applyFilter();
   }));
+  paintFavs();
+
+  /* 遊玩人數（GoatCounter 公開計數，用遊戲最上層的網址） */
+  const GC='https://onepoint.goatcounter.com', PLAYS_KEY='portal-plays';
+  const PERSON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"/></svg>';
+  let plays={};
+  try{ plays=JSON.parse(localStorage.getItem(PLAYS_KEY))||{}; }catch(e){ plays={}; }
+  function showPlays(c,n){
+    const el=c.querySelector('.plays'); if(n==null||n==='') return;
+    el.innerHTML=PERSON+`<span>${n} 人玩過</span>`; el.hidden=false;
+  }
+  async function getCount(path){
+    for(const p of [path, path+'/']){
+      try{
+        const r=await fetch(`${GC}/counter/${encodeURIComponent(p)}.json`,{cache:'no-store'});
+        if(r.ok){ const j=await r.json(); if(j&&j.count!=null) return String(j.count); }
+      }catch(e){ return null; }
+    }
+    return null;
+  }
+  document.querySelectorAll('.card').forEach(c=>{
+    const k=c.dataset.key;
+    if(plays[k]) showPlays(c,plays[k]);
+    if(navigator.onLine) getCount(k).then(n=>{
+      if(n==null) return;
+      plays[k]=n; showPlays(c,n);
+      try{ localStorage.setItem(PLAYS_KEY,JSON.stringify(plays)); }catch(e){}
+    });
+  });
 
   /* ===== 存檔備份 ===== */
   const $=id=>document.getElementById(id);
@@ -1010,7 +1190,7 @@
   async function pipe(u,stream){ return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(stream)).arrayBuffer()); }
   function collect(){
     const d={};
-    for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k===LAST_IMP) continue; d[k]=localStorage.getItem(k); }
+    for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k===LAST_IMP||k===PLAYS_KEY) continue; d[k]=localStorage.getItem(k); }
     return d;
   }
   async function makeCode(){
@@ -1090,9 +1270,10 @@
   });
 
   /* ===== 離線遊玩 ===== */
-  const SW_OK='serviceWorker' in navigator;
+  /* 在預覽或受限制的環境裡，碰到 serviceWorker 會直接出錯，要先試試看 */
+  const SW_OK=(()=>{ try{ return 'serviceWorker' in navigator && !!navigator.serviceWorker && location.protocol==='https:'; }catch(e){ return false; } })();
   const off={ok:0,total:0,busy:false,err:''};
-  const gameURLs=()=>[...document.querySelectorAll('a.card')].map(a=>a.href);
+  const gameURLs=()=>[...document.querySelectorAll('.card .hit')].map(a=>a.href);
   function showOff(){
     const el=$('offSt'); if(!el) return;
     if(!SW_OK){ el.textContent='這個瀏覽器不支援離線遊玩'; $('offBtn').disabled=true; return; }
@@ -1110,7 +1291,7 @@
       if(reg.active) reg.active.postMessage({type:'sync',urls:gameURLs(),force:!!force});
     });
   }
-  if(SW_OK){
+  if(SW_OK) try{
     navigator.serviceWorker.addEventListener('message',e=>{
       const d=e.data||{};
       if(d.type==='synced'){ off.ok=d.ok; off.total=d.total; off.busy=false; showOff(); }
@@ -1120,7 +1301,7 @@
         .then(()=>syncGames(navigator.onLine))
         .catch(()=>{ off.err='nosw'; showOff(); });
     });
-  }
+  }catch(e){}
   $('offBtn').addEventListener('click',()=>{
     if(!navigator.onLine){ toast('需要網路才能下載'); return; }
     if(off.busy) return;
@@ -1140,8 +1321,8 @@
     if(!fromPop&&history.state&&history.state.game) history.back();
   }
   if(STANDALONE){
-    document.querySelectorAll('a.card').forEach(a=>a.addEventListener('click',e=>{
-      e.preventDefault(); openGame(a.href,a.querySelector('h2').textContent);
+    document.querySelectorAll('.card .hit').forEach(a=>a.addEventListener('click',e=>{
+      e.preventDefault(); openGame(a.href,a.textContent);
     }));
   }
   $('pBack').addEventListener('click',()=>closeGame(false));
