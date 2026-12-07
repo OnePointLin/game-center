@@ -7,6 +7,10 @@
 <meta name="apple-mobile-web-app-title" content="玫瑰金遊戲站">
 <meta name="application-name" content="玫瑰金遊戲站">
 <meta name="theme-color" content="#fdf3e7">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
@@ -194,6 +198,20 @@
     padding:10px 18px;border-radius:999px;transition:opacity .25s,transform .25s;
   }
   .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ===== 離線遊玩 ===== */
+  .offst{font-size:13.5px;line-height:1.6}
+  .offst b{color:#3f9c7d}
+  /* 從手機桌面打開時，遊戲在這個視窗裡玩 */
+  #player{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column}
+  #player.on{display:flex}
+  .pbar{flex:0 0 auto;display:flex;align-items:center;gap:10px;
+    padding:calc(env(safe-area-inset-top) + 6px) 12px 6px;background:var(--card);border-bottom:2.5px solid var(--line)}
+  .pback{font:inherit;font-size:14px;font-weight:bold;letter-spacing:1px;cursor:pointer;color:#fff;background:#e8876c;
+    border:none;border-radius:999px;padding:6px 14px;box-shadow:0 3px 0 #c7684f}
+  .pback:active{transform:translateY(2px);box-shadow:0 1px 0 #c7684f}
+  .pname{font-size:15px;font-weight:bold;letter-spacing:1px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #pFrame{flex:1;width:100%;border:0;display:block;background:#fff}
 </style>
 </head>
 <body>
@@ -909,6 +927,12 @@
     <h3>存檔備份</h3>
     <p class="desc">所有遊戲的進度會一起備份。<br>換手機或清除瀏覽器資料前，<br>先把存檔碼複製起來保存。</p>
     <div class="sec">
+      <h4>離線遊玩</h4>
+      <div class="offst" id="offSt">檢查中</div>
+      <div class="note">有網路時打開遊戲站，就會把所有遊戲存到這台裝置。之後沒有網路也能玩。</div>
+      <div class="btnrow"><button class="mbtn" id="offBtn">重新下載全部遊戲</button></div>
+    </div>
+    <div class="sec">
       <h4>匯出存檔碼</h4>
       <textarea id="expText" readonly></textarea>
       <div class="note" id="expNote"></div>
@@ -926,6 +950,12 @@
   </div>
 </div>
 <div class="toast" id="toast"></div>
+
+<!-- 從手機桌面打開時的遊戲視窗 -->
+<div id="player">
+  <div class="pbar"><button class="pback" id="pBack">回遊戲站</button><span class="pname" id="pName"></span></div>
+  <iframe id="pFrame" title="遊戲" allow="autoplay; fullscreen"></iframe>
+</div>
 
 <script>
   /* 禁止縮放：雙指、連點 */
@@ -1011,7 +1041,7 @@
   }
 
   $('gearBtn').addEventListener('click',async()=>{
-    $('impText').value=''; arm(false); $('impInfo').textContent=IMP_HINT; showLastImp();
+    $('impText').value=''; arm(false); $('impInfo').textContent=IMP_HINT; showLastImp(); showOff();
     $('expText').value=''; $('expNote').textContent='產生中'; $('copyBtn').disabled=true;
     $('setModal').classList.add('on');
     if(persistOK!==true) persistOK=await askPersist();
@@ -1058,6 +1088,64 @@
     arm(false); $('impText').value=''; $('impInfo').textContent=IMP_HINT; showLastImp();
     toast(`匯入完成，共 ${n} 筆資料`);
   });
+
+  /* ===== 離線遊玩 ===== */
+  const SW_OK='serviceWorker' in navigator;
+  const off={ok:0,total:0,busy:false,err:''};
+  const gameURLs=()=>[...document.querySelectorAll('a.card')].map(a=>a.href);
+  function showOff(){
+    const el=$('offSt'); if(!el) return;
+    if(!SW_OK){ el.textContent='這個瀏覽器不支援離線遊玩'; $('offBtn').disabled=true; return; }
+    if(off.err){ el.textContent='離線功能還沒準備好，請稍後再試'; return; }
+    if(off.busy){ el.textContent='正在把遊戲存到這台裝置'; return; }
+    if(!off.total){ el.textContent='檢查中'; return; }
+    el.innerHTML=off.ok>=off.total
+      ? `已存好全部 <b>${off.total}</b> 款遊戲，沒有網路也能玩`
+      : `已存好 <b>${off.ok}</b> / ${off.total} 款，其他的有網路時會再下載`;
+  }
+  function syncGames(force){
+    if(!SW_OK) return;
+    off.busy=true; showOff();
+    navigator.serviceWorker.ready.then(reg=>{
+      if(reg.active) reg.active.postMessage({type:'sync',urls:gameURLs(),force:!!force});
+    });
+  }
+  if(SW_OK){
+    navigator.serviceWorker.addEventListener('message',e=>{
+      const d=e.data||{};
+      if(d.type==='synced'){ off.ok=d.ok; off.total=d.total; off.busy=false; showOff(); }
+    });
+    window.addEventListener('load',()=>{
+      navigator.serviceWorker.register('/sw.js',{scope:'/'})
+        .then(()=>syncGames(navigator.onLine))
+        .catch(()=>{ off.err='nosw'; showOff(); });
+    });
+  }
+  $('offBtn').addEventListener('click',()=>{
+    if(!navigator.onLine){ toast('需要網路才能下載'); return; }
+    if(off.busy) return;
+    syncGames(true);
+  });
+
+  /* ===== 從手機桌面打開：遊戲在同一個視窗裡玩，才能離線 ===== */
+  const STANDALONE=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  function openGame(url,name){
+    $('pName').textContent=name; $('pFrame').src=url;
+    $('player').classList.add('on');
+    history.pushState({game:1},'');
+  }
+  function closeGame(fromPop){
+    if(!$('player').classList.contains('on')) return;
+    $('player').classList.remove('on'); $('pFrame').src='about:blank';
+    if(!fromPop&&history.state&&history.state.game) history.back();
+  }
+  if(STANDALONE){
+    document.querySelectorAll('a.card').forEach(a=>a.addEventListener('click',e=>{
+      e.preventDefault(); openGame(a.href,a.querySelector('h2').textContent);
+    }));
+  }
+  $('pBack').addEventListener('click',()=>closeGame(false));
+  window.addEventListener('popstate',()=>closeGame(true));
 
   function closeSet(){ $('setModal').classList.remove('on'); arm(false); }
   $('setClose').addEventListener('click',closeSet);
