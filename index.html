@@ -107,9 +107,6 @@
   .pack .icon{background:#fbe4dc}
   .pack h2{color:#c9786a}
   .pack .play{background:#e0907f}
-  .tank .icon{background:linear-gradient(180deg,#d4f4f2,#b9cdf0)}
-  .tank h2{color:#d0789c}
-  .tank .play{background:#f08fb0}
   .tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
   .tag{font-size:12.5px;font-weight:bold;letter-spacing:1px;padding:3px 10px;border-radius:999px}
   .town .icon{background:#def3e8}
@@ -127,6 +124,16 @@
   .farm .icon{background:#e8f4d6}
   .farm h2{color:#6a9a3c}
   .farm .play{background:#8cc66a}
+  .tako .icon{background:#fde9dc}
+  .tako h2{color:#d9453a}
+  .tako .play{background:#e8604c}
+  .aqua .icon{background:linear-gradient(180deg,#d4f4f2,#b9dcf0)}
+  .aqua h2{color:#3f9cb0}
+  .aqua .play{background:#5cbcc9}
+  .bento .icon{background:#fdf0d8}
+  .bento h2{color:#c9783a}
+  .bento .play{background:#e8955a}
+  .lastimp{font-size:12.5px;color:var(--sub);text-align:center;margin-top:8px;line-height:1.5}
   .t-puzzle{background:#e3ecfb;color:#4f72b8}
   .t-react{background:#ffe8d6;color:#d26a3a}
   .t-job{background:#dff2ea;color:#3f9c7d}
@@ -137,7 +144,6 @@
   .fbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
   .fbtn.on{background:#d9735a;border-color:#d9735a;color:#fff;box-shadow:0 3px 0 #b85a43}
   .card.hide{display:none}
-  .card.off{display:none!important} /* 暫時藏起來的遊戲 */
   footer{text-align:center;margin-top:44px;color:var(--sub);font-size:13px}
 
   /* ===== 設定按鈕 / 存檔備份 ===== */
@@ -635,42 +641,6 @@
     <span class="play">開始玩</span>
   </a>
 
-  <!-- 玫瑰金水族箱 -->
-  <a data-tags="relax" class="card tank off" href="https://onepointlin.github.io/aquarium/" target="_blank" rel="noopener">
-    <div class="icon">
-      <svg viewBox="0 0 120 120" aria-hidden="true">
-        <!-- sand -->
-        <path d="M0 120 V100 Q30 94 60 99 T120 97 V120Z" fill="#fbe9d2"/>
-        <circle cx="26" cy="108" r="3" fill="#ffd0dc"/><circle cx="84" cy="110" r="3" fill="#d8cdf2"/><circle cx="100" cy="106" r="2.5" fill="#c6e8e2"/>
-        <!-- seaweed -->
-        <path d="M14 102 C8 88 20 80 13 66 M22 102 C26 90 18 82 24 70" fill="none" stroke="#8fd6b0" stroke-width="5" stroke-linecap="round"/>
-        <path d="M104 100 C110 86 98 78 106 62" fill="none" stroke="#7ccab9" stroke-width="5" stroke-linecap="round"/>
-        <!-- bubbles -->
-        <circle cx="92" cy="40" r="4" fill="none" stroke="#fff" stroke-width="2.2"/>
-        <circle cx="100" cy="26" r="2.8" fill="none" stroke="#fff" stroke-width="2"/>
-        <circle cx="94" cy="14" r="2" fill="none" stroke="#fff" stroke-width="1.8"/>
-        <!-- tail -->
-        <path d="M34 62 C22 40 8 42 10 56 Q18 62 10 70 C8 84 22 84 34 62Z" fill="#ffa275"/>
-        <!-- dorsal -->
-        <path d="M66 44 Q56 22 42 34 L46 50Z" fill="#ffa275"/>
-        <!-- body -->
-        <path d="M86 62 C86 40 50 38 32 58 L32 66 C50 86 86 84 86 62Z" fill="#ff9a5c"/>
-        <path d="M86 62 C86 74 66 82 48 74 C60 72 76 70 86 62Z" fill="#ffe0b8"/>
-        <!-- face -->
-        <circle cx="72" cy="58" r="6" fill="#fff"/>
-        <circle cx="73" cy="58" r="4" fill="#3b3350"/>
-        <circle cx="74.6" cy="56.4" r="1.5" fill="#fff"/>
-        <ellipse cx="69" cy="67" rx="4.5" ry="2.6" fill="#ff9fb0"/>
-        <path d="M80 66 q2.5 3 5 0" fill="none" stroke="#7a4a60" stroke-width="2" stroke-linecap="round"/>
-        <!-- crown -->
-        <path d="M58 44 L57 34 L62 39 L66 31 L70 39 L75 34 L74 44Z" fill="#ffd34d"/>
-        <circle cx="66" cy="40" r="1.8" fill="#ff8fb5"/>
-      </svg>
-    </div>
-    <h2>玫瑰金水族箱</h2>
-    <div class="tags"><span class="tag t-relax">療癒</span></div>
-    <span class="play">開始玩</span>
-  </a>
   <!-- 玫瑰金小鎮 -->
   <a data-tags="relax" class="card town" href="https://onepointlin.github.io/rose-town/" target="_blank" rel="noopener">
     <div class="icon">
@@ -834,6 +804,100 @@
     <div class="tags"><span class="tag t-relax">療癒</span></div>
     <span class="play">開始玩</span>
   </a>
+  <!-- 章魚燒 -->
+  <a data-tags="react" class="card tako" href="https://onepointlin.github.io/takoyaki/" target="_blank" rel="noopener">
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- steam -->
+        <path d="M30 26 q-4 -5 0 -10 q4 -5 0 -10 M92 26 q-4 -5 0 -10 q4 -5 0 -10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <!-- side balls -->
+        <circle cx="30" cy="70" r="15" fill="#d9952f"/><path d="M16 68 a14 12 0 0 1 28 0 q-7.5 4 -14 2 q-7.5 2 -14 -2z" fill="#6b3416"/><path d="M19 65 l3 -3 l3 3 l3 -3 l3 3 l3 -3 l3 3" stroke="#fffaf0" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="90" cy="70" r="15" fill="#d9952f"/><path d="M76 68 a14 12 0 0 1 28 0 q-7.5 4 -14 2 q-7.5 2 -14 -2z" fill="#6b3416"/><path d="M79 65 l3 -3 l3 3 l3 -3 l3 3 l3 -3 l3 3" stroke="#fffaf0" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- middle ball with face -->
+        <circle cx="60" cy="60" r="22" fill="#d9952f"/>
+        <path d="M39 52 a21 18 0 0 1 42 0 q-10 6 -21 3 q-11 3 -21 -3z" fill="#6b3416"/>
+        <path d="M43 47 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4" stroke="#fffaf0" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M52 38 l3 -4 M64 36 l4 -2 M58 33 l2 -4" stroke="#f2b8a0" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="52" cy="64" r="3" fill="#4b4566"/>
+        <circle cx="68" cy="64" r="3" fill="#4b4566"/>
+        <path d="M54.5 70 q5.5 5 11 0" fill="none" stroke="#4b4566" stroke-width="2.8" stroke-linecap="round"/>
+        <ellipse cx="45" cy="70" rx="4" ry="2.7" fill="#f7a9a0"/>
+        <ellipse cx="75" cy="70" rx="4" ry="2.7" fill="#f7a9a0"/>
+        <!-- boat tray -->
+        <path d="M8 78 H112 L100 104 H20Z" fill="#e6c39a" stroke="#c49a66" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M14 86 H106" stroke="#c49a66" stroke-width="2" opacity=".6"/>
+        <!-- toothpick -->
+        <path d="M96 52 L112 34" stroke="#e6c39a" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h2>章魚燒</h2>
+    <div class="tags"><span class="tag t-react">反應</span></div>
+    <span class="play">開始玩</span>
+  </a>
+  <!-- 療癒水族箱 -->
+  <a data-tags="relax" class="card aqua" href="https://onepointlin.github.io/healing-aquarium/" target="_blank" rel="noopener">
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- sand -->
+        <path d="M0 120 V102 Q30 96 60 101 T120 99 V120Z" fill="#fbe9d2"/>
+        <circle cx="28" cy="110" r="3" fill="#ffd0dc"/><circle cx="86" cy="112" r="3" fill="#d8cdf2"/>
+        <!-- seaweed -->
+        <path d="M14 104 C8 90 20 82 13 68 M22 104 C26 92 18 84 24 72" fill="none" stroke="#8fd6b0" stroke-width="5" stroke-linecap="round"/>
+        <path d="M104 102 C110 88 98 80 106 64" fill="none" stroke="#7ccab9" stroke-width="5" stroke-linecap="round"/>
+        <!-- bubbles -->
+        <circle cx="90" cy="34" r="4" fill="none" stroke="#fff" stroke-width="2.2"/>
+        <circle cx="98" cy="20" r="2.8" fill="none" stroke="#fff" stroke-width="2"/>
+        <circle cx="92" cy="10" r="2" fill="none" stroke="#fff" stroke-width="1.8"/>
+        <!-- tail + fins -->
+        <path d="M86 58 C98 40 112 42 110 56 Q102 60 110 66 C112 80 98 80 86 62Z" fill="#ffa275"/>
+        <path d="M54 40 Q64 22 78 34 L72 46Z" fill="#ffa275"/>
+        <!-- body -->
+        <ellipse cx="58" cy="60" rx="32" ry="24" fill="#ff9a5c"/>
+        <path d="M30 66 C40 82 72 84 88 66 C74 74 46 76 30 66Z" fill="#ffe0b8"/>
+        <!-- face -->
+        <circle cx="44" cy="56" r="3.2" fill="#4b4566"/>
+        <circle cx="60" cy="56" r="3.2" fill="#4b4566"/>
+        <path d="M46 62 q6 5 12 0" fill="none" stroke="#4b4566" stroke-width="2.8" stroke-linecap="round"/>
+        <ellipse cx="36" cy="62" rx="4.5" ry="3" fill="#ffc2cf"/>
+        <ellipse cx="68" cy="62" rx="4.5" ry="3" fill="#ffc2cf"/>
+      </svg>
+    </div>
+    <h2>療癒水族箱</h2>
+    <div class="tags"><span class="tag t-relax">療癒</span></div>
+    <span class="play">開始玩</span>
+  </a>
+
+  <!-- 便當排排放 -->
+  <a data-tags="puzzle" class="card bento" href="https://onepointlin.github.io/bento-game/" target="_blank" rel="noopener">
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- box -->
+        <rect x="10" y="20" width="100" height="84" rx="12" fill="#e8604c"/>
+        <rect x="16" y="26" width="88" height="72" rx="8" fill="#fff8ec"/>
+        <path d="M66 26 V98 M66 62 H104" stroke="#f2c7a8" stroke-width="3"/>
+        <!-- onigiri with face -->
+        <path d="M41 38 C46 38 60 58 60 78 Q60 88 41 88 Q22 88 22 78 C22 58 36 38 41 38Z" fill="#fff" stroke="#e8dccb" stroke-width="2"/>
+        <rect x="29" y="72" width="24" height="16" rx="3" fill="#3f4a3c"/>
+        <circle cx="35" cy="62" r="2.8" fill="#4b4566"/>
+        <circle cx="47" cy="62" r="2.8" fill="#4b4566"/>
+        <path d="M37 67 q4 4 8 0" fill="none" stroke="#4b4566" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="29.5" cy="66" rx="3.5" ry="2.3" fill="#f7a9a0"/>
+        <ellipse cx="52.5" cy="66" rx="3.5" ry="2.3" fill="#f7a9a0"/>
+        <!-- tamagoyaki -->
+        <rect x="72" y="32" width="26" height="12" rx="3" fill="#f5cb4c"/>
+        <rect x="72" y="46" width="26" height="12" rx="3" fill="#f5cb4c"/>
+        <path d="M76 36 q4 4 8 0 M76 50 q4 4 8 0" fill="none" stroke="#e0aa2e" stroke-width="1.6"/>
+        <!-- broccoli + tomato -->
+        <circle cx="78" cy="74" r="6" fill="#86c96e"/><circle cx="84" cy="70" r="6" fill="#86c96e"/><circle cx="84" cy="78" r="6" fill="#86c96e"/>
+        <rect x="80" y="82" width="4" height="8" rx="2" fill="#b9dc9a"/>
+        <circle cx="96" cy="84" r="6.5" fill="#e8604c"/>
+        <path d="M93 78 l3 2 l3 -2" stroke="#6fae3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h2>便當排排放</h2>
+    <div class="tags"><span class="tag t-puzzle">益智</span></div>
+    <span class="play">開始玩</span>
+  </a>
 
 </main>
 
@@ -853,10 +917,11 @@
     <div class="sec">
       <h4>匯入存檔碼</h4>
       <textarea id="impText" placeholder="把存檔碼貼在這裡" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
-      <div class="note">匯入後，存檔碼裡有的遊戲進度會取代目前的進度。</div>
+      <div class="note" id="impInfo">匯入後，存檔碼裡有的遊戲進度會取代目前的進度。</div>
       <div class="btnrow"><button class="mbtn warn" id="impBtn">匯入</button></div>
     </div>
     <div class="btnrow"><button class="mbtn ghost" id="setClose">關閉</button></div>
+    <div class="lastimp" id="lastImp"></div>
     <div class="pstat" id="pstat"></div>
   </div>
 </div>
@@ -898,31 +963,45 @@
   askPersist().then(r=>{ persistOK=r; });
 
   /* 存檔碼格式：RGS1 + 壓縮旗標(0/1) + base64 */
-  const SIG='RGS1';
+  const SIG='RGS1', SIG2='RGS2', LAST_IMP='portal-last-import';
+  const IMP_HINT='匯入後，存檔碼裡有的遊戲進度會取代目前的進度。';
+  function fmtTime(t){
+    const d=new Date(t), p=n=>String(n).padStart(2,'0');
+    return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+  function showLastImp(){
+    let r=null; try{ r=JSON.parse(localStorage.getItem(LAST_IMP)); }catch(e){}
+    $('lastImp').innerHTML = r&&r.at
+      ? `上次匯入：${fmtTime(r.at)}<br>（匯入的是 ${r.bk?fmtTime(r.bk)+' 的備份':'沒有備份時間的舊存檔碼'}）`
+      : '還沒有匯入過存檔碼';
+  }
   function toB64(u){ let s=''; for(let i=0;i<u.length;i+=8192) s+=String.fromCharCode.apply(null,u.subarray(i,i+8192)); return btoa(s); }
   function fromB64(b){ const s=atob(b), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
   async function pipe(u,stream){ return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(stream)).arrayBuffer()); }
   function collect(){
     const d={};
-    for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); d[k]=localStorage.getItem(k); }
+    for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k===LAST_IMP) continue; d[k]=localStorage.getItem(k); }
     return d;
   }
   async function makeCode(){
-    const data=collect(), n=Object.keys(data).length;
-    let u=new TextEncoder().encode(JSON.stringify(data)), z='0';
+    const data=collect(), n=Object.keys(data).length, t=Date.now();
+    let u=new TextEncoder().encode(JSON.stringify({t,d:data})), z='0';
     if(window.CompressionStream){ try{ u=await pipe(u,new CompressionStream('gzip')); z='1'; }catch(e){} }
-    return {code:SIG+z+toB64(u), n};
+    return {code:SIG2+z+toB64(u), n, t};
   }
   async function readCode(code){
     code=code.replace(/\s+/g,'');
-    if(code.slice(0,4)!==SIG) throw 'bad';
+    const sig=code.slice(0,4);
+    if(sig!==SIG&&sig!==SIG2) throw 'bad';
     const z=code[4]; let u=fromB64(code.slice(5));
     if(z==='1'){ if(!window.DecompressionStream) throw 'old'; u=await pipe(u,new DecompressionStream('gzip')); }
     else if(z!=='0') throw 'bad';
-    const d=JSON.parse(new TextDecoder().decode(u));
+    let d=JSON.parse(new TextDecoder().decode(u)), t=null;
+    if(sig===SIG2){ if(!d||typeof d.d!=='object') throw 'bad'; t=typeof d.t==='number'?d.t:null; d=d.d; }
     if(!d||typeof d!=='object'||Array.isArray(d)) throw 'bad';
-    return d;
+    return {d,t};
   }
+
 
   let armed=false;
   function arm(on){
@@ -932,7 +1011,7 @@
   }
 
   $('gearBtn').addEventListener('click',async()=>{
-    $('impText').value=''; arm(false);
+    $('impText').value=''; arm(false); $('impInfo').textContent=IMP_HINT; showLastImp();
     $('expText').value=''; $('expNote').textContent='產生中'; $('copyBtn').disabled=true;
     $('setModal').classList.add('on');
     if(persistOK!==true) persistOK=await askPersist();
@@ -940,7 +1019,7 @@
     try{
       const r=await makeCode();
       if(!r.n){ $('expNote').textContent='目前還沒有任何遊戲進度'; }
-      else{ $('expText').value=r.code; $('expNote').textContent=`共 ${r.n} 筆資料`; $('copyBtn').disabled=false; }
+      else{ $('expText').value=r.code; $('expNote').textContent=`共 ${r.n} 筆資料・備份時間 ${fmtTime(r.t)}`; $('copyBtn').disabled=false; }
     }catch(e){ $('expNote').textContent='產生失敗，請再試一次'; }
   });
 
@@ -954,18 +1033,29 @@
     toast(ok?'已複製存檔碼':'請長按存檔碼手動複製');
   });
 
-  $('impText').addEventListener('input',()=>arm(false));
+  let peekN=0;
+  $('impText').addEventListener('input',async()=>{
+    arm(false);
+    const v=$('impText').value.trim(), my=++peekN;
+    if(!v){ $('impInfo').textContent=IMP_HINT; return; }
+    try{
+      const r=await readCode(v); if(my!==peekN) return;
+      const n=Object.keys(r.d).filter(k=>k!==LAST_IMP).length;
+      $('impInfo').textContent=(r.t?`這份存檔是 ${fmtTime(r.t)} 備份的`:'這是舊版存檔碼，沒有備份時間')+`，共 ${n} 筆資料。`;
+    }catch(e){ if(my!==peekN) return; $('impInfo').textContent=e==='old'?'這個瀏覽器版本太舊，無法讀取':'存檔碼不正確'; }
+  });
   $('impBtn').addEventListener('click',async()=>{
     const v=$('impText').value.trim();
     if(!v){ toast('請先貼上存檔碼'); return; }
-    let d;
-    try{ d=await readCode(v); }
+    let d, bt;
+    try{ const r=await readCode(v); d=r.d; bt=r.t; }
     catch(e){ arm(false); toast(e==='old'?'這個瀏覽器版本太舊，無法讀取':'存檔碼不正確'); return; }
-    if(!armed){ arm(true); return; }
+    if(!armed){ arm(true); toast(bt?`這份存檔是 ${fmtTime(bt)} 備份的`:'這份存檔沒有備份時間'); return; }
     let n=0;
-    try{ for(const k in d){ if(typeof d[k]==='string'){ localStorage.setItem(k,d[k]); n++; } } }
+    try{ for(const k in d){ if(k!==LAST_IMP&&typeof d[k]==='string'){ localStorage.setItem(k,d[k]); n++; } } }
     catch(e){ arm(false); toast(`空間不足，只匯入了 ${n} 筆`); return; }
-    arm(false); $('impText').value='';
+    try{ localStorage.setItem(LAST_IMP,JSON.stringify({at:Date.now(),bk:bt})); }catch(e){}
+    arm(false); $('impText').value=''; $('impInfo').textContent=IMP_HINT; showLastImp();
     toast(`匯入完成，共 ${n} 筆資料`);
   });
 
