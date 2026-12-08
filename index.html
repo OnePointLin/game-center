@@ -160,6 +160,10 @@
   .frog .icon{background:#e3f2dc}
   .frog h2{color:#4f9a52}
   .frog .play{background:#74b35a}
+  .art .icon{background:#f3eafc}
+  .art h2{color:#8a63c4}
+  .art .play{background:#a184dc}
+  .t-art{background:#efe5fb;color:#8a63c4}
   .t-puzzle{background:#e3ecfb;color:#4f72b8}
   .t-react{background:#ffe8d6;color:#d26a3a}
   .t-job{background:#dff2ea;color:#3f9c7d}
@@ -234,10 +238,34 @@
   .pback:active{transform:translateY(2px);box-shadow:0 1px 0 #c7684f}
   .pname{font-size:15px;font-weight:bold;letter-spacing:1px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #pFrame{flex:1;width:100%;border:0;display:block;background:#fff}
+
+  /* ===== 使用說明 ===== */
+  .gear.help{right:auto;left:calc(env(safe-area-inset-left) + 12px)}
+  .helpp{max-width:420px}
+  .htabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0 14px}
+  .htabs a{font-size:14px;font-weight:bold;letter-spacing:1px;text-decoration:none;color:var(--sub);
+    background:#fff;border:2.5px solid var(--line);border-radius:999px;padding:6px 12px}
+  .hsec{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 14px 12px;margin-bottom:12px;scroll-margin-top:10px}
+  .hsec h4{display:inline-block;font-size:17px;letter-spacing:1px;border-radius:999px;padding:5px 14px;margin-bottom:10px}
+  .hlist{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .hstep{display:flex;align-items:center;gap:12px}
+  .hico{position:relative;flex:0 0 52px;height:52px;border-radius:17px;display:flex;align-items:center;justify-content:center}
+  .hico svg{width:28px;height:28px}
+  .hico i{position:absolute;left:-6px;top:-6px;width:22px;height:22px;border-radius:11px;color:#fff;font-style:normal;
+    font-size:13px;font-weight:bold;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+  .htx{font-size:16.5px;line-height:1.5;font-weight:bold;color:var(--ink)}
+  .htx b{color:#c9604a}
+  .hsub{font-size:14px;font-weight:bold;color:var(--sub);letter-spacing:1px;margin-top:4px}
+  .htip{font-size:14.5px;line-height:1.6;color:var(--ink);background:var(--bg);border-radius:14px;padding:10px 12px;margin-top:12px}
+  .htip b{display:inline-block;background:#d9735a;color:#fff;font-size:12.5px;border-radius:999px;padding:1px 8px;margin-right:6px}
+  .ver{display:block;margin-top:4px;font-size:11px;opacity:.75}
 </style>
 </head>
 <body>
 
+<button class="gear help" id="helpBtn" aria-label="使用說明">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#5bb5a3"/><path d="M15.2 15.6a4.9 4.9 0 1 1 7.1 4.4c-1.5.8-2.3 1.7-2.3 3.4v.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="29" r="2.1" fill="#fff"/></svg>
+</button>
 <button class="gear" id="gearBtn" aria-label="設定">
   <svg viewBox="0 0 40 40" aria-hidden="true">
     <g fill="#e8876c">
@@ -274,6 +302,7 @@
   <button class="fbtn" data-f="react">反應</button>
   <button class="fbtn" data-f="job">職業體驗</button>
   <button class="fbtn" data-f="relax">療癒</button>
+  <button class="fbtn" data-f="art">創作</button>
   <button class="fbtn" data-f="fav">我的最愛</button>
 </nav>
 
@@ -1080,10 +1109,60 @@
     </div>
     <button class="fav" type="button" aria-label="把青蛙回家加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
   </div>
+  <!-- 似顏繪畫畫看 -->
+  <div data-tags="art" data-key="/portrait-game" class="card art">
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- easel -->
+        <path d="M34 112 L48 30 M86 112 L72 30 M60 98 V116" stroke="#c99467" stroke-width="5" stroke-linecap="round"/>
+        <rect x="22" y="22" width="76" height="66" rx="6" fill="#fff" stroke="#e3d3f2" stroke-width="3"/>
+        <rect x="18" y="86" width="84" height="8" rx="4" fill="#b07f55"/>
+        <!-- drawn bunny -->
+        <ellipse cx="50" cy="36" rx="5" ry="11" fill="#fff" stroke="#a184dc" stroke-width="2.5"/>
+        <ellipse cx="70" cy="36" rx="5" ry="11" fill="#fff" stroke="#a184dc" stroke-width="2.5"/>
+        <circle cx="60" cy="60" r="20" fill="#fff" stroke="#a184dc" stroke-width="2.5"/>
+        <circle cx="53" cy="58" r="3" fill="#4b4566"/>
+        <circle cx="67" cy="58" r="3" fill="#4b4566"/>
+        <path d="M55 64 q5 4.5 10 0" fill="none" stroke="#4b4566" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="46" cy="64" rx="4" ry="2.7" fill="#f7a9a0"/>
+        <ellipse cx="74" cy="64" rx="4" ry="2.7" fill="#f7a9a0"/>
+        <!-- paint dots -->
+        <circle cx="32" cy="32" r="3.5" fill="#f39350"/><circle cx="90" cy="34" r="3" fill="#7cc5e8"/><circle cx="88" cy="76" r="3.5" fill="#f7cf4f"/>
+        <!-- brush -->
+        <g transform="rotate(35 100 70)">
+          <rect x="96" y="52" width="7" height="34" rx="3" fill="#f39350"/>
+          <rect x="96" y="48" width="7" height="6" fill="#c9ced3"/>
+          <path d="M96 48 Q99.5 36 103 48Z" fill="#a184dc"/>
+        </g>
+      </svg>
+    </div>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/portrait-game/" target="_blank" rel="noopener">似顏繪畫畫看</a></h2>
+      <div class="tags"><span class="tag t-art">創作</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把似顏繪畫畫看加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
 </main>
 <p class="fempty" id="favEmpty">還沒有收藏的遊戲<br>點遊戲卡片右上角的愛心，就會出現在這裡</p>
 
-<footer>onepointlin 的小遊戲</footer>
+<footer>onepointlin 的小遊戲<span class="ver">版本 2026.12.08 11:56</span></footer>
+
+
+<!-- 使用說明 -->
+<div class="modal" id="helpModal">
+  <div class="panel helpp">
+    <h3>使用說明</h3>
+    <nav class="htabs" aria-label="說明主題">
+      <a href="#h-backup">備份資料</a><a href="#h-home">加到桌面</a><a href="#h-offline">離線遊玩</a>
+    </nav>
+    <div id="h-backup"><section class="hsec"><h4 style="background:#fde3dc;color:#c9604a">1 備份遊戲進度</h4><ol class="hlist"><li class="hstep"><span class="hico" style="background:#fde3dc"><svg viewBox="0 0 24 24" fill="none" stroke="#c9604a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#c9604a"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M16.9 16.9l2.1 2.1M4.9 19.1l2.1-2.1M16.9 7.1l2.1-2.1"/></svg><i style="background:#c9604a">1</i></span><span class="htx">點右上角的<b>齒輪</b></span></li><li class="hstep"><span class="hico" style="background:#fde3dc"><svg viewBox="0 0 24 24" fill="none" stroke="#c9604a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#c9604a"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><i style="background:#c9604a">2</i></span><span class="htx">按<b>「複製存檔碼」</b></span></li><li class="hstep"><span class="hico" style="background:#fde3dc"><svg viewBox="0 0 24 24" fill="none" stroke="#c9604a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#c9604a"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 11h6M9 14h4"/></svg><i style="background:#c9604a">3</i></span><span class="htx">貼到記事本或傳給自己存起來</span></li></ol><p class="htip"><b>小提醒</b>換手機、清除瀏覽器資料前，一定要先備份。存檔碼會記下備份時間。</p></section></div>
+    <div id="h-home"><section class="hsec"><h4 style="background:#e1edf8;color:#3d78b0">2 加到手機桌面</h4><ol class="hlist"><li class="hsub">iPhone 用 Safari</li><li class="hstep"><span class="hico" style="background:#e1edf8"><svg viewBox="0 0 24 24" fill="none" stroke="#3d78b0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#3d78b0"><path d="M8 10H6v10h12V10h-2"/><path d="M12 3v12M8 7l4-4 4 4"/></svg><i style="background:#3d78b0">1</i></span><span class="htx">點下方的<b>分享</b>按鈕</span></li><li class="hstep"><span class="hico" style="background:#e1edf8"><svg viewBox="0 0 24 24" fill="none" stroke="#3d78b0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#3d78b0"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><i style="background:#3d78b0">2</i></span><span class="htx">選<b>「加入主畫面」</b></span></li><li class="hsub">Android 用 Chrome</li><li class="hstep"><span class="hico" style="background:#dff2ea"><svg viewBox="0 0 24 24" fill="none" stroke="#3f8f74" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#3f8f74"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></svg><i style="background:#3f8f74">1</i></span><span class="htx">點右上角的<b>三個點</b></span></li><li class="hstep"><span class="hico" style="background:#dff2ea"><svg viewBox="0 0 24 24" fill="none" stroke="#3f8f74" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#3f8f74"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><i style="background:#3f8f74">2</i></span><span class="htx">選<b>「加到主畫面」</b>或「安裝應用程式」</span></li><li class="hsub">接著匯入進度</li><li class="hstep"><span class="hico" style="background:#fde3dc"><svg viewBox="0 0 24 24" fill="none" stroke="#c9604a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#c9604a"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 18.5h2"/></svg><i style="background:#c9604a">1</i></span><span class="htx">從<b>桌面圖示</b>打開遊戲站</span></li><li class="hstep"><span class="hico" style="background:#fde3dc"><svg viewBox="0 0 24 24" fill="none" stroke="#c9604a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#c9604a"><rect x="5" y="5" width="14" height="16" rx="3"/><path d="M9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M9 11h6M9 15h4"/></svg><i style="background:#c9604a">2</i></span><span class="htx">點齒輪，貼上存檔碼，按<b>兩次「匯入」</b></span></li></ol><p class="htip"><b>小提醒</b>iPhone 桌面版和 Safari 的進度是分開的，記得先在 Safari 複製存檔碼。</p></section></div>
+    <div id="h-offline"><section class="hsec"><h4 style="background:#dff2ea;color:#3f8f74">3 沒有網路也能玩</h4><ol class="hlist"><li class="hstep"><span class="hico" style="background:#dff2ea"><svg viewBox="0 0 24 24" fill="none" stroke="#3f8f74" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#3f8f74"><path d="M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></svg><i style="background:#3f8f74">1</i></span><span class="htx">有網路時先打開遊戲站一次</span></li><li class="hstep"><span class="hico" style="background:#dff2ea"><svg viewBox="0 0 24 24" fill="none" stroke="#3f8f74" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#3f8f74"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><i style="background:#3f8f74">2</i></span><span class="htx">齒輪裡看到<b>「已存好全部遊戲」</b></span></li><li class="hstep"><span class="hico" style="background:#dff2ea"><svg viewBox="0 0 24 24" fill="none" stroke="#3f8f74" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#3f8f74"><path d="M21 4L3 11l7 2 2 7 9-16z"/><path d="M10 13l5-5"/></svg><i style="background:#3f8f74">3</i></span><span class="htx">開飛航模式一樣可以玩</span></li></ol><p class="htip"><b>小提醒</b>遊戲更新和新遊戲會自動下載，有網路時打開一次就好。</p></section></div>
+    <div class="btnrow"><button class="mbtn ghost" id="helpClose">關閉</button></div>
+  </div>
+</div>
 
 <!-- 存檔備份 -->
 <div class="modal" id="setModal">
@@ -1369,6 +1448,14 @@
   function closeSet(){ $('setModal').classList.remove('on'); arm(false); }
   $('setClose').addEventListener('click',closeSet);
   $('setModal').addEventListener('click',e=>{ if(e.target===$('setModal')) closeSet(); });
+
+  /* ===== 使用說明 ===== */
+  $('helpBtn').addEventListener('click',()=>{ $('helpModal').classList.add('on'); $('helpModal').querySelector('.panel').scrollTop=0; });
+  $('helpClose').addEventListener('click',()=>$('helpModal').classList.remove('on'));
+  $('helpModal').addEventListener('click',e=>{ if(e.target===$('helpModal')) $('helpModal').classList.remove('on'); });
+  document.querySelectorAll('.htabs a').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault(); const t=document.querySelector(a.getAttribute('href')); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+  }));
 </script>
 </body>
 </html>
