@@ -163,6 +163,7 @@
   .art .icon{background:#f3eafc}
   .art h2{color:#8a63c4}
   .art .play{background:#a184dc}
+  .t-edu{background:#fff1c9;color:#9a6b0c}
   .t-art{background:#efe5fb;color:#8a63c4}
   .newb{position:absolute;z-index:1;left:-6px;top:-8px;background:#e0504a;color:#fff;font-size:13px;font-weight:bold;
     letter-spacing:1px;border-radius:999px;padding:3px 10px;border:2.5px solid #fff;box-shadow:0 3px 0 rgba(176,60,50,.35);transform:rotate(-8deg)}
@@ -301,10 +302,11 @@
 <nav class="filters" id="filters">
   <button class="fbtn on" data-f="all">全部</button>
   <button class="fbtn" data-f="puzzle">益智</button>
-  <button class="fbtn" data-f="react">反應</button>
+  <button class="fbtn" data-f="react">手忙腳亂</button>
   <button class="fbtn" data-f="job">職業體驗</button>
   <button class="fbtn" data-f="relax">療癒</button>
   <button class="fbtn" data-f="art">創作</button>
+  <button class="fbtn" data-f="edu">教育</button>
   <button class="fbtn" data-f="fav">我的最愛</button>
 </nav>
 
@@ -348,7 +350,7 @@
   </div>
 
   <!-- 青蛙回家 -->
-  <div data-tags="puzzle" data-key="/frog-code-game" class="card frog">
+  <div data-tags="edu" data-key="/frog-code-game" class="card frog">
     <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -377,7 +379,7 @@
     </div>
     <div class="info">
       <h2><a class="hit" href="https://onepointlin.github.io/frog-code-game/" target="_blank" rel="noopener">青蛙回家</a></h2>
-      <div class="tags"><span class="tag t-puzzle">益智</span></div>
+      <div class="tags"><span class="tag t-edu">教育</span></div>
       <div class="plays" hidden></div>
       <span class="play">開始玩</span>
     </div>
@@ -515,7 +517,7 @@
     </div>
     <div class="info">
       <h2><a class="hit" href="https://onepointlin.github.io/takoyaki/" target="_blank" rel="noopener">章魚燒</a></h2>
-      <div class="tags"><span class="tag t-react">反應</span></div>
+      <div class="tags"><span class="tag t-react">手忙腳亂</span></div>
       <div class="plays" hidden></div>
       <span class="play">開始玩</span>
     </div>
@@ -787,7 +789,7 @@
     </div>
     <div class="info">
       <h2><a class="hit" href="https://onepointlin.github.io/giraffe-scarf/" target="_blank" rel="noopener">長頸鹿織圍巾</a></h2>
-      <div class="tags"><span class="tag t-react">反應</span></div>
+      <div class="tags"><span class="tag t-react">手忙腳亂</span></div>
       <div class="plays" hidden></div>
       <span class="play">開始玩</span>
     </div>
@@ -826,7 +828,7 @@
     </div>
     <div class="info">
       <h2><a class="hit" href="https://onepointlin.github.io/sports-race/" target="_blank" rel="noopener">動物運動會-賽跑篇</a></h2>
-      <div class="tags"><span class="tag t-react">反應</span></div>
+      <div class="tags"><span class="tag t-react">手忙腳亂</span></div>
       <div class="plays" hidden></div>
       <span class="play">開始玩</span>
     </div>
@@ -875,7 +877,7 @@
     </div>
     <div class="info">
       <h2><a class="hit" href="https://onepointlin.github.io/ski-lift/" target="_blank" rel="noopener">玫瑰金纜車站</a></h2>
-      <div class="tags"><span class="tag t-react">反應</span></div>
+      <div class="tags"><span class="tag t-react">手忙腳亂</span></div>
       <div class="plays" hidden></div>
       <span class="play">開始玩</span>
     </div>
@@ -1006,7 +1008,7 @@
     </div>
     <div class="info">
       <h2><a class="hit" href="https://onepointlin.github.io/cuy-kingdom/" target="_blank" rel="noopener">天竺鼠王國</a></h2>
-      <div class="tags"><span class="tag t-react">反應</span></div>
+      <div class="tags"><span class="tag t-react">手忙腳亂</span></div>
       <div class="plays" hidden></div>
       <span class="play">開始玩</span>
     </div>
@@ -1163,7 +1165,7 @@
 </main>
 <p class="fempty" id="favEmpty">還沒有收藏的遊戲<br>點遊戲卡片右上角的愛心，就會出現在這裡</p>
 
-<footer>onepointlin 的小遊戲<span class="ver">版本 2026.12.08 13:54</span></footer>
+<footer>onepointlin 的小遊戲<span class="ver">版本 2026.12.09 09:21</span></footer>
 
 
 <!-- 使用說明 -->
@@ -1266,7 +1268,7 @@
   try{ plays=JSON.parse(localStorage.getItem(PLAYS_KEY))||{}; }catch(e){ plays={}; }
   function showPlays(c,n){
     const el=c.querySelector('.plays'); if(n==null||n==='') return;
-    el.innerHTML=PERSON+`<span>${n} 人玩過</span>`; el.hidden=false;
+    el.innerHTML=PERSON+`<span>累計 ${n} 人次遊玩</span>`; el.hidden=false;
   }
   async function getCount(path){
     for(const p of [path, path+'/']){
