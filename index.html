@@ -166,6 +166,15 @@
   .spy .icon{background:#e4e8f2}
   .spy h2{color:#4f6a9e}
   .spy .play{background:#6f8bc4}
+  .cross .icon{background:#dcefc8}
+  .cross h2{color:#4f9550}
+  .cross .play{background:#6dbb6a}
+  .tower .icon{background:#fde4d8}
+  .tower h2{color:#e0846c}
+  .tower .play{background:#f08a6c}
+  .whack .icon{background:#fbe3df}
+  .whack h2{color:#d9463f}
+  .whack .play{background:#e8645a}
   .t-edu{background:#fff1c9;color:#9a6b0c}
   .t-art{background:#efe5fb;color:#8a63c4}
   .newb{position:absolute;z-index:1;left:-6px;top:-8px;background:#e0504a;color:#fff;font-size:13px;font-weight:bold;
@@ -315,9 +324,155 @@
 
 <main class="grid">
 
+  <!-- 青蛙過馬路 -->
+  <div data-tags="react" data-key="/frog-crossing-game" class="card cross">
+    <span class="newb">新!</span>
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- road -->
+        <rect x="0" y="66" width="120" height="36" fill="#aea8ba"/>
+        <rect x="0" y="66" width="120" height="4" fill="#d9d3e0"/>
+        <rect x="0" y="98" width="120" height="4" fill="#958fa3"/>
+        <path d="M6 85 H20 M36 85 H50 M66 85 H80 M96 85 H110" stroke="#f3efe6" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- flowers -->
+        <circle cx="16" cy="22" r="3.5" fill="#f7a9a0"/><circle cx="16" cy="22" r="1.6" fill="#ffe08a"/>
+        <circle cx="106" cy="16" r="3.5" fill="#ffe08a"/><circle cx="106" cy="16" r="1.6" fill="#fffaf3"/>
+        <circle cx="102" cy="112" r="3.5" fill="#f7c6cf"/><circle cx="102" cy="112" r="1.6" fill="#ffe08a"/>
+        <!-- car -->
+        <rect x="8" y="70" width="24" height="12" rx="5" fill="#7fb6e8"/>
+        <rect x="12" y="72.5" width="16" height="7" rx="3" fill="#e9f5fb"/>
+        <rect x="2" y="78" width="40" height="15" rx="7" fill="#7fb6e8"/>
+        <circle cx="12" cy="93" r="5" fill="#5b5470"/><circle cx="12" cy="93" r="2" fill="#d9d3e0"/>
+        <circle cx="33" cy="93" r="5" fill="#5b5470"/><circle cx="33" cy="93" r="2" fill="#d9d3e0"/>
+        <circle cx="40" cy="83" r="2.4" fill="#ffe08a"/>
+        <!-- hop shadow -->
+        <ellipse cx="76" cy="72" rx="16" ry="4" fill="rgba(60,40,30,.18)"/>
+        <!-- frog -->
+        <ellipse cx="58" cy="56" rx="8" ry="5" fill="#8cc96d"/>
+        <ellipse cx="94" cy="56" rx="8" ry="5" fill="#8cc96d"/>
+        <circle cx="66" cy="28" r="9" fill="#a6dc84"/>
+        <circle cx="86" cy="28" r="9" fill="#a6dc84"/>
+        <ellipse cx="76" cy="44" rx="23" ry="18" fill="#a6dc84"/>
+        <ellipse cx="76" cy="53" rx="13" ry="6.5" fill="#d6efc2"/>
+        <circle cx="66" cy="28" r="3" fill="#4b4566"/>
+        <circle cx="86" cy="28" r="3" fill="#4b4566"/>
+        <path d="M70.5 44 q5.5 5 11 0" fill="none" stroke="#4b4566" stroke-width="2.8" stroke-linecap="round"/>
+        <ellipse cx="61" cy="44" rx="4" ry="2.6" fill="#f78f9f"/>
+        <ellipse cx="91" cy="44" rx="4" ry="2.6" fill="#f78f9f"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/frog-crossing-game/" target="_blank" rel="noopener">青蛙過馬路</a></h2>
+      <div class="tags"><span class="tag t-react">手忙腳亂</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把青蛙過馬路加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
+
+  <!-- 大樓疊疊樂 -->
+  <div data-tags="react" data-key="/tower-stack-game" class="card tower">
+    <span class="newb">新!</span>
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- ground -->
+        <ellipse cx="60" cy="112" rx="52" ry="6" fill="#a6d98a"/>
+        <!-- lobby -->
+        <rect x="24" y="92" width="72" height="20" fill="#fbe3d3"/>
+        <rect x="24" y="92" width="72" height="5" fill="#e7a99c"/>
+        <rect x="53" y="100" width="14" height="12" rx="2" fill="#d58f82"/>
+        <rect x="30" y="101" width="16" height="7" rx="2" fill="#d9eef8"/>
+        <rect x="74" y="101" width="16" height="7" rx="2" fill="#d9eef8"/>
+        <!-- floor 1 -->
+        <rect x="27" y="72" width="66" height="20" fill="#fdf0dc"/>
+        <rect x="27" y="72" width="66" height="4" fill="#e9c9a4"/>
+        <rect x="32" y="79" width="11" height="9" rx="2" fill="#cfeaf7" stroke="#e9c9a4" stroke-width="2"/>
+        <rect x="48" y="79" width="11" height="9" rx="2" fill="#cfeaf7" stroke="#e9c9a4" stroke-width="2"/>
+        <rect x="64" y="79" width="11" height="9" rx="2" fill="#cfeaf7" stroke="#e9c9a4" stroke-width="2"/>
+        <rect x="80" y="79" width="9" height="9" rx="2" fill="#cfeaf7" stroke="#e9c9a4" stroke-width="2"/>
+        <!-- floor 2 with face -->
+        <rect x="31" y="50" width="62" height="22" fill="#d4eedf"/>
+        <rect x="31" y="50" width="62" height="4" fill="#a3d1b8"/>
+        <circle cx="54" cy="61" r="3" fill="#4b4566"/>
+        <circle cx="70" cy="61" r="3" fill="#4b4566"/>
+        <path d="M57 65 q5 4.5 10 0" fill="none" stroke="#4b4566" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="45" cy="66" rx="4" ry="2.6" fill="#f7a9a0"/>
+        <ellipse cx="79" cy="66" rx="4" ry="2.6" fill="#f7a9a0"/>
+        <!-- hanging floor -->
+        <path d="M60 0 V12" stroke="#7a5a48" stroke-width="2.5"/>
+        <rect x="53" y="6" width="14" height="8" rx="3" fill="#f2b84b"/>
+        <path d="M34 26 L60 13 L86 26" fill="none" stroke="#8a6a58" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="32" y="26" width="56" height="18" fill="#f9d6cf"/>
+        <rect x="32" y="26" width="56" height="4" fill="#e7a99c"/>
+        <rect x="38" y="32" width="10" height="8" rx="2" fill="#d9eef8" stroke="#e7a99c" stroke-width="2"/>
+        <rect x="55" y="32" width="10" height="8" rx="2" fill="#d9eef8" stroke="#e7a99c" stroke-width="2"/>
+        <rect x="72" y="32" width="10" height="8" rx="2" fill="#d9eef8" stroke="#e7a99c" stroke-width="2"/>
+        <!-- motion marks -->
+        <path d="M16 30 H24 M12 38 H22 M96 30 H104 M98 38 H108" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/tower-stack-game/" target="_blank" rel="noopener">大樓疊疊樂</a></h2>
+      <div class="tags"><span class="tag t-react">手忙腳亂</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把大樓疊疊樂加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
+
+  <!-- 終極打地鼠 -->
+  <div data-tags="react" data-key="/whack-friends-game" class="card whack">
+    <span class="newb">新!</span>
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- hole -->
+        <ellipse cx="54" cy="98" rx="46" ry="16" fill="#b98a5e"/>
+        <ellipse cx="54" cy="95" rx="38" ry="12" fill="#6e4a33"/>
+        <!-- mouse body -->
+        <path d="M32 98 V82 Q32 76 40 76 H68 Q76 76 76 82 V98Z" fill="#e6e1e6"/>
+        <!-- ears -->
+        <circle cx="34" cy="42" r="10" fill="#e6e1e6"/>
+        <circle cx="34" cy="42" r="5.5" fill="#f5b7c2"/>
+        <circle cx="74" cy="42" r="10" fill="#e6e1e6"/>
+        <circle cx="74" cy="42" r="5.5" fill="#f5b7c2"/>
+        <!-- head -->
+        <circle cx="54" cy="58" r="24" fill="#e6e1e6"/>
+        <!-- bandit mask -->
+        <path d="M30 51 Q54 46 78 51 L77.5 62 Q54 57 30.5 62Z" fill="#3d3550"/>
+        <circle cx="45" cy="56" r="4.6" fill="#fffaf3"/>
+        <circle cx="63" cy="56" r="4.6" fill="#fffaf3"/>
+        <circle cx="45" cy="56" r="2.6" fill="#4b4566"/>
+        <circle cx="63" cy="56" r="2.6" fill="#4b4566"/>
+        <ellipse cx="54" cy="64" rx="2.4" ry="1.7" fill="#e8848f"/>
+        <path d="M50 68 q4 3.5 8 0" fill="none" stroke="#4b4566" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="39" cy="67" rx="4" ry="2.6" fill="#f7a9a0"/>
+        <ellipse cx="69" cy="67" rx="4" ry="2.6" fill="#f7a9a0"/>
+        <!-- red scarf -->
+        <rect x="35" y="77" width="38" height="9" rx="4.5" fill="#e3413b"/>
+        <circle cx="42" cy="81" r="1.6" fill="#fff"/><circle cx="54" cy="80" r="1.6" fill="#fff"/><circle cx="66" cy="81" r="1.6" fill="#fff"/>
+        <!-- hole rim -->
+        <path d="M8 98 A46 16 0 0 0 100 98 L92 97 A38 11 0 0 1 16 97Z" fill="#c99d72"/>
+        <!-- mallet -->
+        <g transform="translate(0,-2) rotate(-25 92 22)">
+          <rect x="88" y="26" width="8" height="34" rx="4" fill="#c99572"/>
+          <rect x="74" y="10" width="36" height="20" rx="7" fill="#f08a6c"/>
+          <rect x="86" y="10" width="12" height="20" fill="#fde3c8" opacity=".9"/>
+          <rect x="70" y="8" width="8" height="24" rx="4" fill="#f6c94c"/>
+          <rect x="106" y="8" width="8" height="24" rx="4" fill="#f6c94c"/>
+        </g>
+      </svg>
+    </div>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/whack-friends-game/" target="_blank" rel="noopener">終極打地鼠</a></h2>
+      <div class="tags"><span class="tag t-react">手忙腳亂</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把終極打地鼠加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
+
   <!-- 誰是間諜 -->
   <div data-tags="puzzle react" data-key="/spy" class="card spy">
-    <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- height chart -->
@@ -364,7 +519,6 @@
 
   <!-- 似顏繪畫畫看 -->
   <div data-tags="art" data-key="/portrait-game" class="card art">
-    <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- easel -->
@@ -401,7 +555,6 @@
 
   <!-- 青蛙回家 -->
   <div data-tags="edu" data-key="/frog-code-game" class="card frog">
-    <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- water -->
@@ -1215,7 +1368,7 @@
 </main>
 <p class="fempty" id="favEmpty">還沒有收藏的遊戲<br>點遊戲卡片右上角的愛心，就會出現在這裡</p>
 
-<footer>onepointlin 的小遊戲<span class="ver">版本 2026.12.10 14:40</span></footer>
+<footer>onepointlin 的小遊戲<span class="ver">版本 2026.12.10 22:50</span></footer>
 
 
 <!-- 使用說明 -->
