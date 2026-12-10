@@ -1215,7 +1215,7 @@
 </main>
 <p class="fempty" id="favEmpty">還沒有收藏的遊戲<br>點遊戲卡片右上角的愛心，就會出現在這裡</p>
 
-<footer>onepointlin 的小遊戲<span class="ver">版本 2026.12.09 11:45</span></footer>
+<footer>onepointlin 的小遊戲<span class="ver">版本 2026.12.10 14:40</span></footer>
 
 
 <!-- 使用說明 -->
@@ -1357,8 +1357,11 @@
   }
   askPersist().then(r=>{ persistOK=r; });
 
-  /* 存檔碼格式：RGS1 + 壓縮旗標(0/1) + base64 */
-  const SIG='RGS1', SIG2='RGS2', LAST_IMP='portal-last-import';
+  /* 存檔碼格式（匯出一律用最新的 RGS3，匯入新舊格式都能讀）
+     RGS1 / RGS2：簽章 + 壓縮旗標(0 未壓縮, 1 gzip) + base64
+     RGS3：簽章 + 壓縮旗標(0 未壓縮, 1 gzip, 2 deflate-raw) + base64（不補 =）
+           內容 {t:備份時間, d:{key:值}}，值若是標準 JSON 物件或陣列就直接內嵌（省掉跳脫字元），讀回時還原成原本的字串 */
+  const SIG='RGS1', SIG2='RGS2', SIG3='RGS3', LAST_IMP='portal-last-import';
   const IMP_HINT='匯入後，存檔碼裡有的遊戲進度會取代目前的進度。';
   function fmtTime(t){
     const d=new Date(t), p=n=>String(n).padStart(2,'0');
@@ -1378,22 +1381,39 @@
     for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k===LAST_IMP||k===PLAYS_KEY) continue; d[k]=localStorage.getItem(k); }
     return d;
   }
+  /* 值是標準 JSON 物件或陣列（重新輸出後和原字串完全一樣）才內嵌，確保讀回來一個字都不差 */
+  function slim(s){
+    if(typeof s==='string'&&(s[0]==='{'||s[0]==='[')){
+      try{ const o=JSON.parse(s); if(JSON.stringify(o)===s) return o; }catch(e){}
+    }
+    return s;
+  }
+  function fat(v){ return typeof v==='string'?v:(v&&typeof v==='object'?JSON.stringify(v):null); }
   async function makeCode(){
-    const data=collect(), n=Object.keys(data).length, t=Date.now();
-    let u=new TextEncoder().encode(JSON.stringify({t,d:data})), z='0';
-    if(window.CompressionStream){ try{ u=await pipe(u,new CompressionStream('gzip')); z='1'; }catch(e){} }
-    return {code:SIG2+z+toB64(u), n, t};
+    const data=collect(), n=Object.keys(data).length, t=Date.now(), d={};
+    for(const k in data) d[k]=slim(data[k]);
+    let u=new TextEncoder().encode(JSON.stringify({t,d})), z='0';
+    if(window.CompressionStream){
+      for(const [alg,flag] of [['deflate-raw','2'],['gzip','1']]){
+        try{ u=await pipe(u,new CompressionStream(alg)); z=flag; break; }catch(e){}
+      }
+    }
+    return {code:SIG3+z+toB64(u).replace(/=+$/,''), n, t};
   }
   async function readCode(code){
     code=code.replace(/\s+/g,'');
     const sig=code.slice(0,4);
-    if(sig!==SIG&&sig!==SIG2) throw 'bad';
-    const z=code[4]; let u=fromB64(code.slice(5));
-    if(z==='1'){ if(!window.DecompressionStream) throw 'old'; u=await pipe(u,new DecompressionStream('gzip')); }
-    else if(z!=='0') throw 'bad';
+    if(sig!==SIG&&sig!==SIG2&&sig!==SIG3) throw 'bad';
+    const z=code[4]; let b=code.slice(5);
+    b+='='.repeat((4-b.length%4)%4);
+    let u=fromB64(b);
+    const alg=z==='0'?'':z==='1'?'gzip':(z==='2'&&sig===SIG3)?'deflate-raw':null;
+    if(alg===null) throw 'bad';
+    if(alg){ if(!window.DecompressionStream) throw 'old'; u=await pipe(u,new DecompressionStream(alg)); }
     let d=JSON.parse(new TextDecoder().decode(u)), t=null;
-    if(sig===SIG2){ if(!d||typeof d.d!=='object') throw 'bad'; t=typeof d.t==='number'?d.t:null; d=d.d; }
+    if(sig!==SIG){ if(!d||typeof d.d!=='object') throw 'bad'; t=typeof d.t==='number'?d.t:null; d=d.d; }
     if(!d||typeof d!=='object'||Array.isArray(d)) throw 'bad';
+    if(sig===SIG3){ const o={}; for(const k in d){ const s=fat(d[k]); if(s!=null) o[k]=s; } d=o; }
     return {d,t};
   }
 
@@ -1414,7 +1434,7 @@
     try{
       const r=await makeCode();
       if(!r.n){ $('expNote').textContent='目前還沒有任何遊戲進度'; }
-      else{ $('expText').value=r.code; $('expNote').textContent=`共 ${r.n} 筆資料・備份時間 ${fmtTime(r.t)}`; $('copyBtn').disabled=false; }
+      else{ $('expText').value=r.code; $('expNote').textContent=`共 ${r.n} 筆資料・${r.code.length} 字元・備份時間 ${fmtTime(r.t)}`; $('copyBtn').disabled=false; }
     }catch(e){ $('expNote').textContent='產生失敗，請再試一次'; }
   });
 
