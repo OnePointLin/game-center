@@ -205,6 +205,9 @@
   .sticker .icon{background:#fbe3ee}
   .sticker h2{color:#cf6699}
   .sticker .play{background:#ea8cb9}
+  .museum .icon{background:#f1dcd6}
+  .museum h2{color:#7d3341}
+  .museum .play{background:#8e4350}
   .t-kid{background:#dcf0fb;color:#3a85b5}
   .t-edu{background:#fff1c9;color:#9a6b0c}
   .t-art{background:#efe5fb;color:#8a63c4}
@@ -355,6 +358,48 @@
 </nav>
 
 <main class="grid">
+
+  <!-- 玫瑰金美術館 -->
+  <div data-tags="art" data-key="/art-museum-game" class="card museum">
+    <span class="newb">新!</span>
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <ellipse cx="60" cy="110" rx="54" ry="6" fill="#d9c0b8"/>
+        <!-- steps -->
+        <rect x="12" y="100" width="96" height="8" rx="3" fill="#b58a6e"/>
+        <rect x="18" y="94" width="84" height="8" rx="3" fill="#d2b49a"/>
+        <!-- pediment -->
+        <path d="M10 40 L60 10 L110 40Z" fill="#8e3b4a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="14" y="40" width="92" height="8" rx="3" fill="#fffaf3" stroke="#dcc0b6" stroke-width="2.5"/>
+        <!-- framed painting in pediment -->
+        <rect x="46" y="21" width="28" height="17" rx="2" fill="#fff" stroke="#e8b95a" stroke-width="3"/>
+        <path d="M49 36 L56 28 L61 33 L65 29 L71 36Z" fill="#8cc66a"/>
+        <circle cx="67" cy="26.5" r="2.4" fill="#f5cb4c"/>
+        <!-- columns -->
+        <rect x="18" y="48" width="14" height="46" rx="3" fill="#fffaf3" stroke="#dcc0b6" stroke-width="2.5"/>
+        <rect x="88" y="48" width="14" height="46" rx="3" fill="#fffaf3" stroke="#dcc0b6" stroke-width="2.5"/>
+        <path d="M23 52 V90 M27 52 V90 M93 52 V90 M97 52 V90" stroke="#dcc0b6" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- hall -->
+        <rect x="32" y="48" width="56" height="46" fill="#f6e7e0"/>
+        <rect x="50" y="72" width="20" height="22" rx="9" fill="#6b3f33"/>
+        <!-- face -->
+        <circle cx="49" cy="62" r="3.2" fill="#4b4566"/>
+        <circle cx="71" cy="62" r="3.2" fill="#4b4566"/>
+        <path d="M54 67 q6 5 12 0" fill="none" stroke="#4b4566" stroke-width="2.8" stroke-linecap="round"/>
+        <ellipse cx="41" cy="67" rx="4" ry="2.7" fill="#f7a9a0"/>
+        <ellipse cx="79" cy="67" rx="4" ry="2.7" fill="#f7a9a0"/>
+        <!-- sparkles -->
+        <circle cx="106" cy="20" r="3" fill="#ffd34d"/><circle cx="14" cy="22" r="2.4" fill="#ffd34d"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/art-museum-game/" target="_blank" rel="noopener">玫瑰金美術館</a></h2>
+      <div class="tags"><span class="tag t-art">創作</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把玫瑰金美術館加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
 
   <!-- 獨立鑽石棋 -->
   <div data-tags="puzzle" data-key="/peg-solitaire-game" class="card pegsol">
@@ -1720,7 +1765,7 @@
 </main>
 <p class="fempty" id="favEmpty">還沒有收藏的遊戲<br>點遊戲卡片右上角的愛心，就會出現在這裡</p>
 
-<footer>onepointlin 的小遊戲<span class="ver">版本 2026.12.13 16:05</span></footer>
+<footer>onepointlin 的小遊戲<span class="ver">版本 2026.12.14 17:10</span></footer>
 
 
 <!-- 使用說明 -->
