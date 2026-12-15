@@ -205,6 +205,9 @@
   .sticker .icon{background:#fbe3ee}
   .sticker h2{color:#cf6699}
   .sticker .play{background:#ea8cb9}
+  .merge .icon{background:#eef5d0}
+  .merge h2{color:#7a9a2a}
+  .merge .play{background:#9cbd45}
   .museum .icon{background:#f1dcd6}
   .museum h2{color:#7d3341}
   .museum .play{background:#8e4350}
@@ -359,6 +362,47 @@
 
 <main class="grid">
 
+  <!-- 三合一小村 -->
+  <div data-tags="puzzle" data-key="/merge-village-game" class="card merge">
+    <span class="newb">新!</span>
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <ellipse cx="60" cy="111" rx="52" ry="6" fill="#d6e3a8"/>
+        <!-- board -->
+        <rect x="8" y="74" width="104" height="36" rx="12" fill="#f3e3c6" stroke="#dcc29a" stroke-width="3"/>
+        <rect x="14" y="80" width="26" height="24" rx="7" fill="#fffaf3"/>
+        <rect x="47" y="80" width="26" height="24" rx="7" fill="#fffaf3"/>
+        <rect x="80" y="80" width="26" height="24" rx="7" fill="#fffaf3"/>
+        <!-- grass tufts -->
+        <path d="M19 100 q2 -12 5 -2 q3 -12 4 0 q3 -10 6 2Z" fill="#8cc66a"/>
+        <path d="M52 100 q2 -12 5 -2 q3 -12 4 0 q3 -10 6 2Z" fill="#8cc66a"/>
+        <path d="M85 100 q2 -12 5 -2 q3 -12 4 0 q3 -10 6 2Z" fill="#8cc66a"/>
+        <!-- merge arrows -->
+        <path d="M27 76 Q34 66 46 62 M93 76 Q86 66 74 62" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/>
+        <!-- house -->
+        <path d="M30 38 L60 12 L90 38Z" fill="#e8876c" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="76" y="16" width="8" height="14" rx="2" fill="#c9604a"/>
+        <rect x="36" y="36" width="48" height="36" rx="5" fill="#fff4ec"/>
+        <rect x="53" y="52" width="14" height="20" rx="6" fill="#c98f6a"/>
+        <!-- face -->
+        <circle cx="48" cy="48" r="3" fill="#4b4566"/>
+        <circle cx="72" cy="48" r="3" fill="#4b4566"/>
+        <path d="M55 46 q5 4.5 10 0" fill="none" stroke="#4b4566" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="42" cy="55" rx="4" ry="2.7" fill="#f7a9a0"/>
+        <ellipse cx="78" cy="55" rx="4" ry="2.7" fill="#f7a9a0"/>
+        <!-- sparkles -->
+        <circle cx="18" cy="26" r="3" fill="#ffd34d"/><circle cx="104" cy="44" r="3" fill="#ffd34d"/><circle cx="98" cy="12" r="2.2" fill="#ffd34d"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/merge-village-game/" target="_blank" rel="noopener">三合一小村</a></h2>
+      <div class="tags"><span class="tag t-puzzle">益智</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把三合一小村加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
+
   <!-- 玫瑰金美術館 -->
   <div data-tags="art" data-key="/art-museum-game" class="card museum">
     <span class="newb">新!</span>
@@ -403,7 +447,6 @@
 
   <!-- 獨立鑽石棋 -->
   <div data-tags="puzzle" data-key="/peg-solitaire-game" class="card pegsol">
-    <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
 <ellipse cx="60" cy="108" rx="50" ry="7" fill="#d9cfee"/>
@@ -440,7 +483,6 @@
 
   <!-- 小鳥飛走了 -->
   <div data-tags="puzzle" data-key="/bird-fly-game" class="card bird">
-    <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- branch -->
@@ -476,7 +518,6 @@
 
   <!-- 動物祖瑪 -->
   <div data-tags="react" data-key="/zuma-game" class="card zuma">
-    <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <path d="M14 34 C40 6 98 8 108 44 C116 80 70 104 40 88 C20 76 26 54 44 52" fill="none" stroke="#bfe3df" stroke-width="22" stroke-linecap="round"/>
@@ -509,7 +550,6 @@
 
   <!-- 剪剪貼貼 -->
   <div data-tags="art" data-key="/craft-game" class="card craft">
-    <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <ellipse cx="60" cy="110" rx="50" ry="6" fill="#f3cbbd"/>
@@ -547,7 +587,6 @@
 
   <!-- 撕除貼紙 -->
   <div data-tags="relax" data-key="/sticker-peel-game" class="card sticker">
-    <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <ellipse cx="60" cy="110" rx="50" ry="6" fill="#efc3d6"/>
@@ -1765,7 +1804,7 @@
 </main>
 <p class="fempty" id="favEmpty">還沒有收藏的遊戲<br>點遊戲卡片右上角的愛心，就會出現在這裡</p>
 
-<footer>onepointlin 的小遊戲<span class="ver">版本 2026.12.14 17:10</span></footer>
+<footer>onepointlin 的小遊戲<span class="ver">版本 2026.12.15 16:55</span></footer>
 
 
 <!-- 使用說明 -->
