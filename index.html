@@ -223,6 +223,20 @@
   .adrop .icon{background:#fdeede}
   .adrop h2{color:#d9803a}
   .adrop .play{background:#f2a05a}
+  /* 鐵道三款的風景鋪滿整個圖示 */
+  .railtw .icon svg,.railjp .icon svg,.railch .icon svg{width:112px;height:112px;border-radius:30px}
+  .railtw .icon{background:#dcf0f5}
+  .railtw h2{color:#d9762c}
+  .railtw .play{background:#f0944a}
+  .railjp .icon{background:#fde8ee}
+  .railjp h2{color:#4a7fc0}
+  .railjp .play{background:#6a9cd8}
+  .railch .icon{background:#d9ebf8}
+  .railch h2{color:#cf4038}
+  .railch .play{background:#e0605a}
+  .pilot .icon{background:#cfe8fa}
+  .pilot h2{color:#c9786a}
+  .pilot .play{background:#e0907f}
   .t-kid{background:#dcf0fb;color:#3a85b5}
   .t-edu{background:#fff1c9;color:#9a6b0c}
   .t-art{background:#efe5fb;color:#8a63c4}
@@ -374,9 +388,152 @@
 
 <main class="grid">
 
+  <!-- 鐵道之旅-台灣 -->
+  <div data-tags="job" data-key="/taiwan-rail-driver-game" data-lib="three.min.js" class="card railtw">
+    <span class="newb">新!</span>
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- hills -->
+        <path d="M0 92 Q18 50 40 74 Q60 34 86 66 Q104 50 120 80 V120 H0Z" fill="#9fd08a"/>
+        <path d="M0 104 V90 Q30 78 60 88 T120 86 V120 H0Z" fill="#7fbf72"/>
+        <!-- sky lanterns -->
+        <path d="M94 12 Q104 6 114 12 L111 30 H97Z" fill="#f58a5c"/><ellipse cx="104" cy="30" rx="7" ry="2.6" fill="#ffe08a"/>
+        <path d="M8 26 Q15 21 22 26 L20 39 H10Z" fill="#f7b25a"/><ellipse cx="15" cy="39" rx="5" ry="2" fill="#fff0b8"/>
+        <!-- track -->
+        <path d="M46 98 L30 118 M74 98 L90 118" stroke="#8c95a8" stroke-width="4" stroke-linecap="round"/>
+        <path d="M40 106 H80 M34 114 H86" stroke="#b98a5a" stroke-width="4" stroke-linecap="round"/>
+        <!-- train front -->
+        <path d="M46 20 L60 10 L74 20" fill="none" stroke="#7a7f94" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M30 42 Q30 20 52 20 H68 Q90 20 90 42 V90 Q90 100 80 100 H40 Q30 100 30 90Z" fill="#f08a3c"/>
+        <rect x="37" y="30" width="46" height="24" rx="8" fill="#5b6a8c"/>
+        <path d="M44 34 L52 34 L46 50 H41 V38Z" fill="#fff" opacity=".35"/>
+        <rect x="30" y="58" width="60" height="30" fill="#fff6e6"/>
+        <circle cx="37" cy="93" r="3.4" fill="#ffe08a"/><circle cx="83" cy="93" r="3.4" fill="#ffe08a"/>
+        <rect x="50" y="92" width="20" height="5" rx="2.5" fill="#c9662a"/>
+        <circle cx="51" cy="69" r="3.2" fill="#4b4566"/><circle cx="69" cy="69" r="3.2" fill="#4b4566"/><path d="M54 76 q6 5 12 0" fill="none" stroke="#4b4566" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="43" cy="76" rx="4" ry="2.7" fill="#f7a9a0"/><ellipse cx="77" cy="76" rx="4" ry="2.7" fill="#f7a9a0"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/taiwan-rail-driver-game/" target="_blank" rel="noopener">鐵道之旅-台灣</a></h2>
+      <div class="tags"><span class="tag t-job">職業體驗</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把鐵道之旅-台灣加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
+
+  <!-- 鐵道之旅-日本 -->
+  <div data-tags="job" data-key="/japan-rail-driver-game" data-lib="three.min.js" class="card railjp">
+    <span class="newb">新!</span>
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- sun + mountain -->
+        <circle cx="94" cy="24" r="11" fill="#f58f8f"/>
+        <path d="M6 82 L42 24 Q50 16 58 24 L96 82Z" fill="#8fb4dc"/>
+        <path d="M33 38.5 L42 24 Q50 16 58 24 L67.5 38.5 L60 35 L55 43 L49 35 L42 42Z" fill="#fff"/>
+        <!-- track -->
+        <rect x="0" y="98" width="120" height="6" fill="#a9b1c4"/>
+        <path d="M8 104 V120 M34 104 V120 M60 104 V120 M86 104 V120 M112 104 V120" stroke="#c9cfdc" stroke-width="7"/>
+        <!-- bullet train -->
+        <path d="M0 58 H56 C80 58 106 72 113 86 Q116 97 104 97 H0Z" fill="#fff"/>
+        <path d="M0 88 H113.5 Q115 97 104 97 H0Z" fill="#5a8fd0"/>
+        <path d="M0 83.5 H62" stroke="#f48fa8" stroke-width="3"/>
+        <path d="M60 63 Q74 64 84 71 H64 Q58 71 58 66 Q58 63 60 63Z" fill="#5b6a8c"/>
+        <rect x="6" y="64" width="10" height="9" rx="3" fill="#bfe0f5"/><rect x="21" y="64" width="10" height="9" rx="3" fill="#bfe0f5"/><rect x="36" y="64" width="10" height="9" rx="3" fill="#bfe0f5"/>
+        <circle cx="75" cy="77" r="3" fill="#4b4566"/><circle cx="92" cy="77" r="3" fill="#4b4566"/>
+        <path d="M78.5 81.5 q5 4.5 10 0" fill="none" stroke="#4b4566" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="68" cy="81" rx="3.8" ry="2.5" fill="#f7a9a0"/><ellipse cx="99" cy="81" rx="3.8" ry="2.5" fill="#f7a9a0"/>
+        <!-- petals -->
+        <path d="M14 22 q6 -7 11 0 q-4 7 -11 0Z" fill="#f7a8c0"/><path d="M74 12 q5 -6 9 0 q-3 6 -9 0Z" fill="#f7a8c0" transform="rotate(30 78 12)"/><path d="M104 50 q6 -6 10 1 q-5 6 -10 -1Z" fill="#f7a8c0"/><path d="M6 48 q5 -5 8 1 q-4 5 -8 -1Z" fill="#fbc4d3"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/japan-rail-driver-game/" target="_blank" rel="noopener">鐵道之旅-日本</a></h2>
+      <div class="tags"><span class="tag t-job">職業體驗</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把鐵道之旅-日本加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
+
+  <!-- 鐵道之旅-瑞士 -->
+  <div data-tags="job" data-key="/swiss-rail-driver-game" data-lib="three.min.js" class="card railch">
+    <span class="newb">新!</span>
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- alps -->
+        <path d="M-2 92 L30 30 L50 62 L76 10 L122 92Z" fill="#8aa9c9"/>
+        <path d="M30 30 L41 48 L34 45 L29 52 L22 46Z M76 10 L93 40 L84 36 L77 46 L69 37 L61 40Z" fill="#fff"/>
+        <!-- meadow slope -->
+        <path d="M0 108 L120 82 V120 H0Z" fill="#8cc66a"/>
+        <path d="M0 116 Q40 104 120 104 V120 H0Z" fill="#74b35a"/>
+        <circle cx="22" cy="113" r="2.4" fill="#fff"/><circle cx="60" cy="111" r="2.4" fill="#ffe08a"/><circle cx="98" cy="111" r="2.4" fill="#fff"/>
+        <!-- mountain train on the slope -->
+        <g transform="rotate(-12.2 60 95)">
+          <path d="M-6 98 H126" stroke="#7a7f94" stroke-width="4"/>
+          <path d="M-6 102 H126" stroke="#7a7f94" stroke-width="3" stroke-dasharray="4 4"/>
+          <path d="M42 48 L50 40 L58 48" fill="none" stroke="#7a7f94" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 58 Q14 48 24 48 H84 Q102 48 106 66 L108 84 Q108 92 100 92 H22 Q14 92 14 84Z" fill="#e0483f"/>
+          <path d="M14 82 H107.8 Q109 92 100 92 H22 Q14 92 14 82Z" fill="#b8352f"/>
+          <rect x="20" y="55" width="13" height="13" rx="3.5" fill="#e9f5fb"/><rect x="38" y="55" width="13" height="13" rx="3.5" fill="#e9f5fb"/>
+          <!-- white cross -->
+          <path d="M35.5 71.5 V79.5 M31.5 75.5 H39.5" stroke="#fff" stroke-width="3.2"/>
+          <circle cx="30" cy="94" r="6" fill="#5b5470"/><circle cx="30" cy="94" r="2.2" fill="#d9d3e0"/>
+          <circle cx="90" cy="94" r="6" fill="#5b5470"/><circle cx="90" cy="94" r="2.2" fill="#d9d3e0"/>
+          <rect x="56" y="53" width="46" height="27" rx="9" fill="#fff4ec"/>
+          <circle cx="70" cy="64" r="3.2" fill="#4b4566"/><circle cx="88" cy="64" r="3.2" fill="#4b4566"/><path d="M73 70 q6 5 12 0" fill="none" stroke="#4b4566" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="62" cy="70" rx="4" ry="2.7" fill="#f7a9a0"/><ellipse cx="96" cy="70" rx="4" ry="2.7" fill="#f7a9a0"/>
+        </g>
+      </svg>
+    </div>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/swiss-rail-driver-game/" target="_blank" rel="noopener">鐵道之旅-瑞士</a></h2>
+      <div class="tags"><span class="tag t-job">職業體驗</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把鐵道之旅-瑞士加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
+
+  <!-- 小小機師 -->
+  <div data-tags="job" data-key="/rose-pilot-game" data-lib="three.min.js" class="card pilot">
+    <span class="newb">新!</span>
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- clouds -->
+        <path d="M4 104 a10 10 0 0 1 12 -14 a13 13 0 0 1 24 1 a9 9 0 0 1 8 13Z" fill="#fff"/>
+        <path d="M80 112 a8 8 0 0 1 9 -11 a10 10 0 0 1 18 1 a7 7 0 0 1 7 10Z" fill="#fff"/>
+        <circle cx="16" cy="20" r="9" fill="#ffd34d"/>
+        <!-- wings + tail -->
+        <path d="M2 68 L40 54 H80 L118 68 Q120 76 112 76 L76 74 H44 L8 76 Q0 76 2 68Z" fill="#f2b8a4"/>
+        <path d="M54 34 L58 8 Q60 5 62 8 L66 34Z" fill="#e0907f"/>
+        <path d="M38 26 Q60 18 82 26 L80 32 H40Z" fill="#f2b8a4"/>
+        <!-- engines -->
+        <rect x="15" y="70" width="17" height="19" rx="8" fill="#e0907f"/><ellipse cx="23.5" cy="80" rx="5.5" ry="6.5" fill="#5b5470"/>
+        <rect x="88" y="70" width="17" height="19" rx="8" fill="#e0907f"/><ellipse cx="96.5" cy="80" rx="5.5" ry="6.5" fill="#5b5470"/>
+        <!-- body -->
+        <circle cx="60" cy="62" r="30" fill="#fffaf3"/>
+        <path d="M34.5 78 A30 30 0 0 0 85.5 78 Q60 88 34.5 78Z" fill="#e8a08c"/>
+        <!-- cockpit window -->
+        <path d="M40 50 Q42 39 60 39 Q78 39 80 50 Q60 45 40 50Z" fill="#6fa8d6"/>
+        <path d="M60 39 V46.5" stroke="#fffaf3" stroke-width="2.5"/>
+        <circle cx="50" cy="60" r="3.2" fill="#4b4566"/><circle cx="70" cy="60" r="3.2" fill="#4b4566"/><path d="M54 67 q6 5 12 0" fill="none" stroke="#4b4566" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="42" cy="67" rx="4" ry="2.7" fill="#f7a9a0"/><ellipse cx="78" cy="67" rx="4" ry="2.7" fill="#f7a9a0"/>
+        <!-- pilot cap -->
+        <path d="M40 34 Q38 22 60 20 Q82 22 80 34 Q60 28 40 34Z" fill="#3f5f94"/>
+        <path d="M41 33 Q60 27 79 33 L78 39 Q60 33 42 39Z" fill="#2f4a78"/>
+        <circle cx="60" cy="27" r="3.2" fill="#ffd34d"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/rose-pilot-game/" target="_blank" rel="noopener">小小機師</a></h2>
+      <div class="tags"><span class="tag t-job">職業體驗</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把小小機師加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
+
   <!-- 便當數獨 -->
   <div data-tags="puzzle" data-key="/bento-sudoku-game" class="card bsudoku">
-    <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <ellipse cx="60" cy="110" rx="52" ry="6" fill="#ecd2a8"/>
@@ -407,7 +564,6 @@
 
   <!-- 蜂蜜採收記 -->
   <div data-tags="puzzle" data-key="/collect-honey-game" class="card honey">
-    <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <ellipse cx="60" cy="110" rx="46" ry="6" fill="#f3d79a"/>
@@ -436,7 +592,6 @@
 
   <!-- 蜂巢合合樂 -->
   <div data-tags="puzzle" data-key="/hex-hive-game" class="card hive">
-    <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <ellipse cx="60" cy="112" rx="48" ry="5" fill="#f3dba0"/>
@@ -471,7 +626,6 @@
 
   <!-- 丟丟動物 -->
   <div data-tags="puzzle" data-key="/drop-the-animal" class="card adrop">
-    <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <rect x="6" y="8" width="108" height="104" rx="16" fill="#f4ebd8"/>
@@ -1942,7 +2096,7 @@
 </main>
 <p class="fempty" id="favEmpty">還沒有收藏的遊戲<br>點遊戲卡片右上角的愛心，就會出現在這裡</p>
 
-<footer>onepointlin 的小遊戲<span class="ver">版本 2026.12.17 10:50</span></footer>
+<footer>onepointlin 的小遊戲<span class="ver">版本 2026.12.26 00:48</span></footer>
 
 
 <!-- 使用說明 -->
@@ -2216,9 +2370,25 @@
       ? `已存好全部 <b>${off.total}</b> 款遊戲，沒有網路也能玩`
       : `已存好 <b>${off.ok}</b> / ${off.total} 款，其他的有網路時會再下載`;
   }
+  /* 3D 遊戲還會用到同資料夾的 three.min.js（卡片上的 data-lib），一起存到 sw.js 的快取，離線才能玩 */
+  let libsDone=Promise.resolve(0);
+  async function saveLibs(force){
+    let miss=0;
+    try{
+      const c=await caches.open('rgs-games');
+      for(const el of document.querySelectorAll('.card[data-lib]')){
+        const u=new URL(el.dataset.lib,el.querySelector('.hit').href).href;
+        if(!force&&await c.match(u)) continue;
+        try{ const r=await fetch(u,{cache:'no-cache'}); if(r.ok) await c.put(u,r); else if(r.status!==404) miss++; }
+        catch(e){ if(!await c.match(u)) miss++; }
+      }
+    }catch(e){}
+    return miss;
+  }
   function syncGames(force){
     if(!SW_OK) return;
     off.busy=true; showOff();
+    libsDone=saveLibs(force);
     navigator.serviceWorker.ready.then(reg=>{
       if(reg.active) reg.active.postMessage({type:'sync',urls:gameURLs(),force:!!force});
     });
@@ -2226,7 +2396,7 @@
   if(SW_OK) try{
     navigator.serviceWorker.addEventListener('message',e=>{
       const d=e.data||{};
-      if(d.type==='synced'){ off.ok=d.ok; off.total=d.total; off.busy=false; showOff(); }
+      if(d.type==='synced') libsDone.then(miss=>{ off.ok=Math.max(0,d.ok-miss); off.total=d.total; off.busy=false; showOff(); });
     });
     window.addEventListener('load',()=>{
       navigator.serviceWorker.register('/sw.js',{scope:'/'})
