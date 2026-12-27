@@ -237,6 +237,16 @@
   .pilot .icon{background:#cfe8fa}
   .pilot h2{color:#c9786a}
   .pilot .play{background:#e0907f}
+  .duel .icon{background:#fbe0e2}
+  .duel h2{color:#c9485a}
+  .duel .play{background:#e26a78}
+  .guard .icon{background:#ebe3f7}
+  .guard h2{color:#8a5fb0}
+  .guard .play{background:#aa82cc}
+  .exped .icon{background:#dcebdf}
+  .exped h2{color:#a06a34}
+  .exped .play{background:#c28e50}
+  .t-vs{background:#fbd9d6;color:#c23f3a}
   .t-kid{background:#dcf0fb;color:#3a85b5}
   .t-edu{background:#fff1c9;color:#9a6b0c}
   .t-art{background:#efe5fb;color:#8a63c4}
@@ -246,11 +256,23 @@
   .t-react{background:#ffe8d6;color:#d26a3a}
   .t-job{background:#dff2ea;color:#3f9c7d}
   .t-relax{background:#fde3ee;color:#d0678f}
-  .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:980px;margin:0 auto 28px}
-  .fbtn{font:inherit;font-size:14px;font-weight:bold;letter-spacing:1px;padding:7px 16px;border-radius:999px;cursor:pointer;
-    border:2.5px solid var(--line);background:var(--card);color:var(--sub);box-shadow:0 3px 0 var(--line);transition:transform .1s}
+  .filters{display:flex;gap:10px;justify-content:center;max-width:980px;margin:0 auto 28px}
+  .fbtn{font:inherit;font-size:16px;font-weight:bold;letter-spacing:1px;min-height:46px;padding:0 20px;border-radius:999px;cursor:pointer;
+    display:flex;align-items:center;gap:8px;white-space:nowrap;
+    border:2.5px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line);transition:transform .1s}
+  @media (max-width:360px){.filters{gap:8px;margin-left:-8px;margin-right:-8px}.fbtn{padding:0 11px;font-size:15px;letter-spacing:0}}
+  .fbtn svg{width:21px;height:21px;flex:0 0 auto}
   .fbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
   .fbtn.on{background:#d9735a;border-color:#d9735a;color:#fff;box-shadow:0 3px 0 #b85a43}
+  .fbtn .hrt{fill:#f47a8a}
+  .fbtn.on .hrt{fill:#fff}
+  .catg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+  .cat{font:inherit;font-size:16px;font-weight:bold;letter-spacing:1px;min-height:50px;padding:0 14px;border-radius:16px;cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;border:3px solid transparent}
+  .cat small{font-size:13px;opacity:.8;letter-spacing:0}
+  .cat.all{grid-column:1/-1;background:#f3e4d3;color:var(--ink)}
+  .cat.on{border-color:currentColor}
+  .cat:active{transform:translateY(2px)}
   .card.hide{display:none}
   footer{text-align:center;margin-top:44px;color:var(--sub);font-size:13px}
 
@@ -374,23 +396,110 @@
   <h1>玫瑰金遊戲站</h1>
 </header>
 
-<nav class="filters" id="filters">
-  <button class="fbtn on" data-f="all">全部</button>
-  <button class="fbtn" data-f="puzzle">益智</button>
-  <button class="fbtn" data-f="react">手忙腳亂</button>
-  <button class="fbtn" data-f="job">職業體驗</button>
-  <button class="fbtn" data-f="relax">療癒</button>
-  <button class="fbtn" data-f="art">創作</button>
-  <button class="fbtn" data-f="edu">教育</button>
-  <button class="fbtn" data-f="kid">兒童</button>
-  <button class="fbtn" data-f="fav">我的最愛</button>
+<nav class="filters" aria-label="篩選遊戲">
+  <button class="fbtn" id="filterBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.6 15.6L21 21"/></svg><span id="filterTx">篩選</span></button>
+  <button class="fbtn" id="favBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="hrt" d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg>我的最愛</button>
 </nav>
 
 <main class="grid">
 
+  <!-- 雙塔對決 -->
+  <div data-tags="vs" data-key="/tower-duel-game" class="card duel">
+    <span class="newb">新!</span>
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <ellipse cx="60" cy="107" rx="56" ry="8" fill="#a9d18e"/>
+        <!-- two towers -->
+        <path d="M28 30 V10" stroke="#a8795a" stroke-width="3" stroke-linecap="round"/><path d="M29.5 9 L46 15 L29.5 22Z" fill="#ffd34d"/>
+        <path d="M6 50 V31 Q6 28 9 28 H15 V35 H23 V28 H33 V35 H41 V28 H47 Q50 28 50 31 V50Z" fill="#df6f68"/>
+        <path d="M10 48 H46 L49 106 H7Z" fill="#f59a92"/>
+        <path d="M21 106 V96 Q21 88 28 88 Q35 88 35 96 V106Z" fill="#df6f68"/>
+        <circle cx="21" cy="65" r="3.2" fill="#4b4566"/><circle cx="35" cy="65" r="3.2" fill="#4b4566"/><path d="M23 71 q5 4.5 10 0" fill="none" stroke="#4b4566" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="15" cy="72" rx="3.8" ry="2.6" fill="#f7a9a0"/><ellipse cx="41" cy="72" rx="3.8" ry="2.6" fill="#f7a9a0"/>
+        <path d="M92 30 V10" stroke="#a8795a" stroke-width="3" stroke-linecap="round"/><path d="M93.5 9 L110 15 L93.5 22Z" fill="#ffd34d"/>
+        <path d="M70 50 V31 Q70 28 73 28 H79 V35 H87 V28 H97 V35 H105 V28 H111 Q114 28 114 31 V50Z" fill="#5f97cc"/>
+        <path d="M74 48 H110 L113 106 H71Z" fill="#8fbfe8"/>
+        <path d="M85 106 V96 Q85 88 92 88 Q99 88 99 96 V106Z" fill="#5f97cc"/>
+        <circle cx="85" cy="65" r="3.2" fill="#4b4566"/><circle cx="99" cy="65" r="3.2" fill="#4b4566"/><path d="M87 71 q5 4.5 10 0" fill="none" stroke="#4b4566" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="79" cy="72" rx="3.8" ry="2.6" fill="#f7a9a0"/><ellipse cx="105" cy="72" rx="3.8" ry="2.6" fill="#f7a9a0"/>
+        <!-- crossed swords -->
+        <g transform="translate(12 36) scale(.8)"><g transform="rotate(-38 60 62)"><path d="M56.5 74 V40 L60 34 L63.5 40 V74Z" fill="#fff" stroke="#8c95a8" stroke-width="2" stroke-linejoin="round"/><rect x="51" y="73" width="18" height="5" rx="2.5" fill="#f2b84b"/><rect x="57.5" y="77" width="5" height="11" rx="2.5" fill="#a86f45"/></g><g transform="rotate(38 60 62)"><path d="M56.5 74 V40 L60 34 L63.5 40 V74Z" fill="#fff" stroke="#8c95a8" stroke-width="2" stroke-linejoin="round"/><rect x="51" y="73" width="18" height="5" rx="2.5" fill="#f2b84b"/><rect x="57.5" y="77" width="5" height="11" rx="2.5" fill="#a86f45"/></g></g>
+        <path d="M60 18 V26 M49 23 L53 29 M71 23 L67 29" stroke="#ffb52e" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/tower-duel-game/" target="_blank" rel="noopener">雙塔對決</a></h2>
+      <div class="tags"><span class="tag t-vs">對戰</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把雙塔對決加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
+
+  <!-- 守塔戰記 -->
+  <div data-tags="react" data-key="/tower-guard-game" class="card guard">
+    <span class="newb">新!</span>
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <ellipse cx="60" cy="107" rx="56" ry="8" fill="#a9d18e"/>
+        <!-- magic ring -->
+        <ellipse cx="60" cy="102" rx="44" ry="9" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/>
+        <!-- rose -->
+        <path d="M44 32 Q34 30 31 21 Q42 20 48 29Z M76 32 Q86 30 89 21 Q78 20 72 29Z" fill="#8cc66a"/>
+        <circle cx="60" cy="20" r="15" fill="#f28fa6"/><path d="M46 17 Q48 5 60 5 Q72 5 74 17 Q67 27 60 27 Q53 27 46 17Z" fill="#f7b3c2"/><path d="M53 16 Q54 10 60 10 Q67 11 66 17 Q64 22 59 20 Q56 18 59 16" fill="none" stroke="#dc6a86" stroke-width="2.8" stroke-linecap="round"/>
+        <!-- tower -->
+        <path d="M34 54 V37 Q34 34 37 34 H43 V41 H54 V34 H66 V41 H77 V34 H83 Q86 34 86 37 V54Z" fill="#e0a08f"/>
+        <path d="M39 52 H81 L85 104 H35Z" fill="#fff4ec"/>
+        <path d="M39 52 H81 L81.4 57 H38.6Z" fill="#f0c9bd"/>
+        <path d="M51 104 V94 Q51 85 60 85 Q69 85 69 94 V104Z" fill="#d98a7f"/>
+        <circle cx="51" cy="69" r="3.2" fill="#4b4566"/><circle cx="69" cy="69" r="3.2" fill="#4b4566"/><path d="M55 75 q5 4.5 10 0" fill="none" stroke="#4b4566" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="45" cy="76" rx="3.8" ry="2.6" fill="#f7a9a0"/><ellipse cx="75" cy="76" rx="3.8" ry="2.6" fill="#f7a9a0"/>
+        <!-- slimes -->
+        <path d="M5 106 Q4 86 18 85 Q32 86 31 106 Q18 110 5 106Z" fill="#a6dc84"/><circle cx="13.5" cy="96" r="2.3" fill="#4b4566"/><circle cx="22.5" cy="96" r="2.3" fill="#4b4566"/><path d="M15 100 q3 2.8 6 0" fill="none" stroke="#4b4566" stroke-width="2" stroke-linecap="round"/><path d="M89 106 Q88 86 102 85 Q116 86 115 106 Q102 110 89 106Z" fill="#8fc3ee"/><circle cx="97.5" cy="96" r="2.3" fill="#4b4566"/><circle cx="106.5" cy="96" r="2.3" fill="#4b4566"/><path d="M99 100 q3 2.8 6 0" fill="none" stroke="#4b4566" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/tower-guard-game/" target="_blank" rel="noopener">守塔戰記</a></h2>
+      <div class="tags"><span class="tag t-react">手忙腳亂</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把守塔戰記加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
+
+  <!-- 玫瑰金遠征隊 -->
+  <div data-tags="react" data-key="/expedition-game" class="card exped">
+    <span class="newb">新!</span>
+    <div class="icon">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <!-- parchment map -->
+        <path d="M10 26 L40 16 L80 26 L110 16 V98 L80 108 L40 98 L10 108Z" fill="#f7e3b5" stroke="#cfa467" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M40 16 L80 26 V108 L40 98Z" fill="#edd29a"/>
+        <path d="M17 38 Q24 30 34 35 Q38 44 29 48 Q17 49 17 38Z" fill="#a9cf8c"/>
+        <!-- route and goal -->
+        <path d="M22 96 Q14 78 24 62" fill="none" stroke="#c9604a" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 8"/>
+        <path d="M91 30 L102 41 M102 30 L91 41" stroke="#e0504a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M97 50 Q103 62 97 74" fill="none" stroke="#c9604a" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 8"/>
+        <!-- bear explorer -->
+        <circle cx="38" cy="54" r="8.5" fill="#c98f5e"/><circle cx="82" cy="54" r="8.5" fill="#c98f5e"/>
+        <path d="M36 112 Q36 90 60 90 Q84 90 84 112Z" fill="#6fae8c"/>
+        <circle cx="60" cy="70" r="27" fill="#d9a06b"/>
+        <ellipse cx="60" cy="79" rx="13" ry="9.5" fill="#f7dfbf"/>
+        <circle cx="49" cy="69" r="3.2" fill="#4b4566"/><circle cx="71" cy="69" r="3.2" fill="#4b4566"/><ellipse cx="60" cy="75" rx="3" ry="2.2" fill="#e8848f"/><path d="M54.5 80 q5.5 5 11 0" fill="none" stroke="#4b4566" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="42" cy="78" rx="4" ry="2.7" fill="#f7a9a0"/><ellipse cx="78" cy="78" rx="4" ry="2.7" fill="#f7a9a0"/>
+        <!-- explorer hat -->
+        <path d="M41 54 Q41 30 60 30 Q79 30 79 54Z" fill="#b98046"/><path d="M41 46 H79 V54 H41Z" fill="#e0604f"/><rect x="27" y="51" width="66" height="8" rx="4" fill="#9c6836"/>
+        <!-- scarf -->
+        <path d="M42 95 Q60 104 78 95 L77 102 Q60 110 43 102Z" fill="#e0604f"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h2><a class="hit" href="https://onepointlin.github.io/expedition-game/" target="_blank" rel="noopener">玫瑰金遠征隊</a></h2>
+      <div class="tags"><span class="tag t-react">手忙腳亂</span></div>
+      <div class="plays" hidden></div>
+      <span class="play">開始玩</span>
+    </div>
+    <button class="fav" type="button" aria-label="把玫瑰金遠征隊加到我的最愛" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.6 2.5 8.9 2.5 6 4.7 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.5 0 4.7 2 4.7 4.9 0 3.7-3 6.7-9.5 11.6z"/></svg></button>
+  </div>
+
   <!-- 鐵道之旅-台灣 -->
   <div data-tags="job" data-key="/taiwan-rail-driver-game" data-lib="three.min.js" class="card railtw">
-    <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- hills -->
@@ -424,7 +533,6 @@
 
   <!-- 鐵道之旅-日本 -->
   <div data-tags="job" data-key="/japan-rail-driver-game" data-lib="three.min.js" class="card railjp">
-    <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- sun + mountain -->
@@ -458,7 +566,6 @@
 
   <!-- 鐵道之旅-瑞士 -->
   <div data-tags="job" data-key="/swiss-rail-driver-game" data-lib="three.min.js" class="card railch">
-    <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- alps -->
@@ -496,7 +603,6 @@
 
   <!-- 小小機師 -->
   <div data-tags="job" data-key="/rose-pilot-game" data-lib="three.min.js" class="card pilot">
-    <span class="newb">新!</span>
     <div class="icon">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <!-- clouds -->
@@ -2096,8 +2202,27 @@
 </main>
 <p class="fempty" id="favEmpty">還沒有收藏的遊戲<br>點遊戲卡片右上角的愛心，就會出現在這裡</p>
 
-<footer>onepointlin 的小遊戲<span class="ver">版本 2026.12.26 00:48</span></footer>
+<footer>onepointlin 的小遊戲<span class="ver">版本 2026.12.27 17:54</span></footer>
 
+
+<!-- 篩選分類 -->
+<div class="modal" id="catModal" role="dialog" aria-label="選擇分類">
+  <div class="panel">
+    <h3>選擇分類</h3>
+    <div class="catg">
+      <button class="cat all on" type="button" data-f="all"><span>全部</span><small></small></button>
+      <button class="cat t-puzzle" type="button" data-f="puzzle"><span>益智</span><small></small></button>
+      <button class="cat t-react" type="button" data-f="react"><span>手忙腳亂</span><small></small></button>
+      <button class="cat t-vs" type="button" data-f="vs"><span>對戰</span><small></small></button>
+      <button class="cat t-job" type="button" data-f="job"><span>職業體驗</span><small></small></button>
+      <button class="cat t-relax" type="button" data-f="relax"><span>療癒</span><small></small></button>
+      <button class="cat t-art" type="button" data-f="art"><span>創作</span><small></small></button>
+      <button class="cat t-edu" type="button" data-f="edu"><span>教育</span><small></small></button>
+      <button class="cat t-kid" type="button" data-f="kid"><span>兒童</span><small></small></button>
+    </div>
+    <div class="btnrow"><button class="mbtn ghost" id="catClose" type="button">關閉</button></div>
+  </div>
+</div>
 
 <!-- 使用說明 -->
 <div class="modal" id="helpModal">
@@ -2184,12 +2309,29 @@
     paintFavs(); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
     applyFilter();
   }));
-  const fbtns=document.querySelectorAll('.fbtn');
-  fbtns.forEach(b=>b.addEventListener('click',()=>{
-    curF=b.dataset.f;
-    fbtns.forEach(x=>x.classList.toggle('on',x===b));
+  /* 外層只有「篩選」和「我的最愛」，分類放在篩選視窗裡 */
+  const catM=document.getElementById('catModal'), fBtn=document.getElementById('filterBtn'), favBtn=document.getElementById('favBtn');
+  const cats=[...document.querySelectorAll('.cat')];
+  function setF(f){
+    curF=f; let name='篩選';
+    cats.forEach(x=>{ const on=x.dataset.f===f; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on?'true':'false');
+      if(on&&f!=='all') name='篩選：'+x.querySelector('span').textContent; });
+    document.getElementById('filterTx').textContent=name;
+    fBtn.classList.toggle('on',f!=='all'&&f!=='fav');
+    favBtn.classList.toggle('on',f==='fav'); favBtn.setAttribute('aria-pressed',f==='fav'?'true':'false');
     applyFilter();
-  }));
+  }
+  const cardTags=[...document.querySelectorAll('.card')].map(c=>c.dataset.tags.split(' '));
+  cats.forEach(x=>{
+    const f=x.dataset.f;
+    x.querySelector('small').textContent=(f==='all'?cardTags.length:cardTags.filter(t=>t.includes(f)).length)+' 款';
+    x.addEventListener('click',()=>{ setF(f); catM.classList.remove('on'); });
+  });
+  fBtn.addEventListener('click',()=>catM.classList.add('on'));
+  document.getElementById('catClose').addEventListener('click',()=>catM.classList.remove('on'));
+  catM.addEventListener('click',e=>{ if(e.target===catM) catM.classList.remove('on'); });
+  favBtn.addEventListener('click',()=>setF(curF==='fav'?'all':'fav'));
+  setF('all');
   paintFavs();
 
   /* 遊玩人數（GoatCounter 公開計數，用遊戲最上層的網址） */
@@ -2315,7 +2457,7 @@
     try{
       const r=await makeCode();
       if(!r.n){ $('expNote').textContent='目前還沒有任何遊戲進度'; }
-      else{ $('expText').value=r.code; $('expNote').textContent=`共 ${r.n} 筆資料・${r.code.length} 字元・備份時間 ${fmtTime(r.t)}`; $('copyBtn').disabled=false; }
+      else{ $('expText').value=r.code; $('expNote').textContent=`共 ${r.n} 筆資料・備份時間 ${fmtTime(r.t)}`; $('copyBtn').disabled=false; }
     }catch(e){ $('expNote').textContent='產生失敗，請再試一次'; }
   });
 
@@ -2367,7 +2509,7 @@
     if(off.busy){ el.textContent='正在把遊戲存到這台裝置'; return; }
     if(!off.total){ el.textContent='檢查中'; return; }
     el.innerHTML=off.ok>=off.total
-      ? `已存好全部 <b>${off.total}</b> 款遊戲，沒有網路也能玩`
+      ? `已存好全部 <b>${off.total}</b> 款遊戲，沒有網路也能玩（連線對戰除外）`
       : `已存好 <b>${off.ok}</b> / ${off.total} 款，其他的有網路時會再下載`;
   }
   /* 3D 遊戲還會用到同資料夾的 three.min.js（卡片上的 data-lib），一起存到 sw.js 的快取，離線才能玩 */
